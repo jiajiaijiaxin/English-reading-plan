@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>英语启蒙阅读规划｜对话整理</title>
+  <style>
+    :root { --ink:#18332c; --muted:#5d6e68; --paper:#fafaf4; --panel:#ffffff; --line:#dfe7df; --accent:#207a5f; --soft:#eaf5ef; --warm:#fff7e9; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; }
+    main { width:min(960px, calc(100% - 32px)); margin:0 auto; padding:56px 0 84px; }
+    header { border-bottom:1px solid var(--line); padding:0 0 30px; }
+    .eyebrow { margin:0 0 8px; color:var(--accent); font-size:13px; font-weight:700; letter-spacing:.12em; }
+    h1,h2,h3 { line-height:1.32; color:#133a30; }
+    h1 { margin:0; font-size:clamp(30px,5vw,48px); letter-spacing:-.04em; }
+    h2 { margin:0 0 18px; font-size:24px; }
+    h3 { margin:28px 0 10px; font-size:18px; }
+    .lead { max-width:720px; margin:16px 0 0; color:var(--muted); font-size:18px; }
+    .meta { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:20px; color:var(--muted); font-size:14px; }
+    nav { display:flex; flex-wrap:wrap; gap:8px; padding:25px 0 4px; }
+    nav a { padding:6px 11px; color:var(--accent); border:1px solid #b9daca; border-radius:999px; text-decoration:none; font-size:14px; }
+    section { margin-top:42px; }
+    .card { padding:26px 28px; background:var(--panel); border:1px solid var(--line); border-radius:16px; box-shadow:0 5px 20px rgba(24,51,44,.035); }
+    .callout { padding:18px 20px; border-left:4px solid var(--accent); background:var(--soft); border-radius:0 12px 12px 0; }
+    .callout strong { color:#125742; }
+    ul,ol { padding-left:1.4em; }
+    li + li { margin-top:6px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .mini { padding:18px; background:#fbfdfb; border:1px solid var(--line); border-radius:12px; }
+    .mini h3 { margin:0 0 6px; font-size:17px; }
+    .mini p { margin:0; color:var(--muted); }
+    .timeline { display:grid; gap:18px; }
+    .turn { padding:24px 26px; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+    .turn.user { border-left:4px solid #deb85a; background:#fffdf7; }
+    .turn.assistant { border-left:4px solid var(--accent); }
+    .role { margin-bottom:12px; color:var(--muted); font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .turn p:first-of-type { margin-top:0; }
+    .turn p:last-child, .turn ul:last-child, .turn ol:last-child { margin-bottom:0; }
+    blockquote { margin:18px 0; padding:12px 18px; color:#205141; background:var(--soft); border-left:3px solid var(--accent); }
+    table { width:100%; border-collapse:collapse; overflow:hidden; border:1px solid var(--line); border-radius:12px; }
+    th,td { padding:13px 14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+    tr:last-child td { border-bottom:0; }
+    th { background:#f2f8f3; font-size:14px; }
+    .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    figure { margin:0; padding:8px; background:#fff; border:1px solid var(--line); border-radius:12px; }
+    figure img { display:block; width:100%; height:185px; object-fit:cover; object-position:top; border-radius:7px; }
+    figcaption { padding:7px 3px 0; color:var(--muted); font-size:12px; }
+    footer { margin-top:52px; padding-top:22px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+    @media (max-width:680px) { main { width:min(100% - 24px,960px); padding-top:34px; } .card,.turn { padding:20px; } .grid { grid-template-columns:1fr; } .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } figure img { height:160px; } }
+    @media print { body { background:#fff; } main { width:100%; padding:20px 0; } nav { display:none; } section { break-inside:avoid; } .card,.turn { box-shadow:none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">CONVERSATION NOTES</p>
+      <h1>英语启蒙阅读规划</h1>
+      <p class="lead">围绕常规一启动期的亲子共读、材料取舍与日常节奏，整理自一段完整问答。保留结论与关键上下文，省略了系统与操作记录，便于发送给家人或共同照护者阅读。</p>
+      <div class="meta"><span>整理日期：2026 年 8 月 25 日</span><span>主题：英语启蒙 · 分级阅读 · 亲子共读</span></div>
+      <nav aria-label="目录">
+        <a href="#summary">结论速览</a>
+        <a href="#plan">建议节奏</a>
+        <a href="#qa">问答整理</a>
+        <a href="#references">参考图片</a>
+      </nav>
+    </header>
+
+    <section id="summary">
+      <h2>结论速览</h2>
+      <div class="card">
+        <div class="callout"><strong>当前阶段：</strong>常规一刚启动。现有输入量并不少，重点不是增加材料，而是保持稳定、整体输入优先，避免每天同时推进太多新书。</div>
+        <div class="grid" style="margin-top:18px">
+          <div class="mini"><h3>主线材料</h3><p>海尼曼继续作为主线；古力小超人保持由孩子选择、随机重读。</p></div>
+          <div class="mini"><h3>输入方式</h3><p>先完整读或听，再在必要处做少量帮助；少逐句翻译、少固定重复次数。</p></div>
+          <div class="mini"><h3>材料取舍</h3><p>培生妙趣屋 1 与 Jump 蝌蚪 Set 3 先在周末分开试读，不与所有材料同时上新。</p></div>
+          <div class="mini"><h3>节奏原则</h3><p>熟悉内容约占七成，新内容约占三成；不强迫跟读或输出。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan">
+      <h2>建议的日常节奏</h2>
+      <div class="card">
+        <h3>工作日（约 30—40 分钟带读）</h3>
+        <ul>
+          <li>WOW：3—8 分钟，作为热身即可。</li>
+          <li>海尼曼：1 本新书 + 2 本复习书。新书可按“妈妈自然读完整本 → 听点读笔或音频一遍 → 必要时解释一两个概念”的顺序进行。</li>
+          <li>古力小超人：由孩子选 1—2 本，重在重复与兴趣，不必强行每天推进新书。</li>
+          <li>剩余时间自由重复喜欢的书；如果当天试读其他材料，相应减少海尼曼复习量。</li>
+        </ul>
+        <h3>周末（总计约 60—90 分钟）</h3>
+        <ul>
+          <li>最好拆成两段，不必一次读到底。</li>
+          <li>周六：试读培生妙趣屋 1，选 1—2 本。</li>
+          <li>周日：试读 Jump 蝌蚪 Set 3，选 1—2 本。</li>
+          <li>每本先完整读一遍，再听或重复一遍即可；连续试两周后再判断哪套更适合。</li>
+        </ul>
+        <h3>已有的泛听与自主输入</h3>
+        <table>
+          <thead><tr><th>场景</th><th>内容</th><th>定位</th></tr></thead>
+          <tbody>
+            <tr><td>午饭约 20 分钟</td><td>WOW English 视频</td><td>泛听、兴趣输入</td></tr>
+            <tr><td>晚饭约 30 分钟</td><td>Muzzy 动画</td><td>泛听、兴趣输入；若明显只是发呆，不必强行看满</td></tr>
+            <tr><td>白天自主</td><td>WOW 台词本 + 点读笔</td><td>自主、随机输入，不需要家长纠正</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="qa">
+      <h2>问答整理</h2>
+      <div class="timeline">
+        <article class="turn user">
+          <div class="role">家长 · 背景</div>
+          <p>提供了关于庆爸英语启蒙视频的网友总结图，希望先阅读，之后再结合孩子情况讨论。</p>
+        </article>
+        <article class="turn assistant">
+          <div class="role">整理后的理解</div>
+          <p>参考图的核心是：<strong>听力先行、整体输入、兴趣与难度匹配、重复内化</strong>。其中包括常规路径与大循环路径的选择，以及亲子共读、动画、音频、TPR/童谣等输入方式。共读的重点是不逐句翻译、不考核、不强迫输出。</p>
+        </article>
+
+        <article class="turn user">
+          <div class="role">家长 · 当前安排与问题</div>
+          <p>孩子处在常规一，已读海尼曼和古力小超人 1；之后计划加入培生妙趣屋 1 和 Jump 蝌蚪 Set 3。原先工作日带读约 40 分钟，包含 WOW、海尼曼新书和复习、古力新书；带读中会使用点读笔、中文解释并多次跟音乐唱读。</p>
+          <p>提出的问题是：带读方法是否合适、看书节奏与书量是否合适、虚构与非虚构绘本的意思，以及培生和 Jump 后续如何安排。</p>
+        </article>
+        <article class="turn assistant">
+          <div class="role">答复 · 方法、节奏与材料</div>
+          <h3>1. 带读方法</h3>
+          <p>总体方向是对的：妈妈示范、允许孩子只听、有新书也有复习、不强迫孩子跟读或回答。可优化为少一点逐句点读和中文解释，少一点固定“唱三遍”。</p>
+          <ol>
+            <li>先由妈妈自然读完整本，孩子看图听。</li>
+            <li>再播放点读笔或音频一遍。</li>
+            <li>只有孩子明显卡住的概念，再解释一两个词或概念。</li>
+            <li>孩子愿意再跟读或唱；不愿意也没有关系。</li>
+          </ol>
+          <p>故事书优先自然朗读；原本是歌曲或童谣时再唱。古力小超人当天读两遍没有问题，但一本书更适合在一周内累计接触 3—5 次，而不是读完立刻彻底换走。</p>
+          <h3>2. 节奏与数量</h3>
+          <p>“海尼曼新书 1 本 + 复习 2—3 本 + 古力 1 本”总体合适，不算少。已有 WOW、动画和点读笔的泛听输入，因此不需要为了数量增加更多讲解。若孩子注意力下降，40 分钟可拆成两段。</p>
+          <h3>3. 虚构与非虚构</h3>
+          <p><strong>虚构绘本</strong>是有角色、对话和连续情节的故事，如小动物过生日、去公园、躲猫猫等；<strong>非虚构绘本</strong>是介绍真实世界知识的事实类读物，如动物、交通工具、身体部位、天气、颜色或食物。两类都可以按“看图、听英文、整体理解”的方式读，不需要分开教。</p>
+          <h3>4. 新材料如何加入</h3>
+          <p>海尼曼仍为主线，培生与 Jump 先作为辅助材料。第一周可在周六试读培生 1 本、周日试读 Jump 1 本，之后交替安排，不在同一天都上新书。每套先试 3 本，观察孩子是否愿意看和重复、能否借助图片跟上内容、是否需要大量中文解释。若 Jump 明显更难，就先作为每周 1—2 本的拓展材料。</p>
+        </article>
+
+        <article class="turn user">
+          <div class="role">家长 · 补充信息</div>
+          <p>阶段是常规一刚开始，不是中段；古力小超人进度为 5/12，海尼曼进度为 30/70。工作日只有 30—40 分钟带读，周末 60—90 分钟。午饭看 WOW、晚饭看 Muzzy；培生、Jump 只想在周末先试读；古力前 5 本由孩子随机选择重读；WOW 台词本也由孩子随机点读。</p>
+        </article>
+        <article class="turn assistant">
+          <div class="role">答复 · 根据补充后的修正</div>
+          <p>判断修正为：目前是<strong>常规一启动期</strong>，阅读与视频输入量并不少。重点是维持稳定，而非一次加入大量新材料。</p>
+          <ul>
+            <li>古力前 5 本随机重读、由孩子选择是可行的；保持“约七成熟悉、三成新内容”即可，偶尔引入第 6 本，不必要求当天读完或连续读。</li>
+            <li>复习书不要只跟音乐唱，最好每本至少有一遍“看图 + 听音”；之后再纯听或跟唱。重复三遍不是硬指标。</li>
+            <li>视频和点读笔可以继续随机、自主，它们属于泛听与兴趣输入；只要每天另有一小段完整的看图听读就足够。</li>
+            <li>培生与 Jump 周末分开试读，先各试 1—2 本，观察两周后再决定是否增加。</li>
+          </ul>
+          <blockquote>先整本输入，再局部帮助；先保证听懂和喜欢，再考虑读多少本。</blockquote>
+        </article>
+      </div>
+    </section>
+
+    <section id="references">
+      <h2>参考图片</h2>
+      <div class="card">
+        <p style="margin-top:0">以下为对话开始时提供的 6 张“庆爸英语启蒙视频”网友总结图，已一并放入输出文件夹，HTML 可离线打开查看。</p>
+        <div class="gallery">
+          <figure><img src="route-notes-01.png" alt="英语启蒙参考图 1"><figcaption>参考图 1</figcaption></figure>
+          <figure><img src="route-notes-02.png" alt="英语启蒙参考图 2"><figcaption>参考图 2</figcaption></figure>
+          <figure><img src="route-notes-03.png" alt="英语启蒙参考图 3"><figcaption>参考图 3</figcaption></figure>
+          <figure><img src="route-notes-04.png" alt="英语启蒙参考图 4"><figcaption>参考图 4</figcaption></figure>
+          <figure><img src="route-notes-05.png" alt="英语启蒙参考图 5"><figcaption>参考图 5</figcaption></figure>
+          <figure><img src="route-notes-06.png" alt="英语启蒙参考图 6"><figcaption>参考图 6</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <footer>本文为对话整理稿，不替代针对孩子当下反应的持续观察。分享时请连同本 HTML 文件与 6 张 route-notes 图片放在同一文件夹中，以保证图片正常显示。</footer>
+  </main>
+</body>
+</html>
