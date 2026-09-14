@@ -1,0 +1,1928 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f1e6" />
+  <title>培生词汇妙趣屋</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap');
+
+    :root {
+      --paper: #f7f1e6;
+      --paper-deep: #eee3d0;
+      --ink: #233642;
+      --ink-soft: #5f6e73;
+      --coral: #d86654;
+      --coral-dark: #a83f3a;
+      --sage: #819b7a;
+      --sage-dark: #54725a;
+      --sage-pale: #e6ecdf;
+      --butter: #f3d68a;
+      --line: #dfd2bd;
+      --card: rgba(255, 253, 248, .86);
+      --shadow: 0 16px 38px rgba(67, 51, 35, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 1%, rgba(243, 214, 138, .35), transparent 20rem),
+        radial-gradient(circle at 94% 16%, rgba(129, 155, 122, .14), transparent 22rem),
+        repeating-linear-gradient(0deg, rgba(83,64,40,.023) 0 1px, transparent 1px 5px),
+        var(--paper);
+      font-family: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+    [hidden] { display: none !important; }
+    .shell { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
+
+    header { padding: 40px 0 22px; overflow: hidden; }
+    .masthead { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .back-workbench { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 14px; color: var(--coral-dark); font-size: 13px; font-weight: 800; text-decoration: none; }
+    .back-workbench:hover { text-decoration: underline; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--coral-dark); font: 500 12px/1 "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    h1 { margin: 12px 0 9px; font: 700 clamp(30px, 4vw, 46px)/1.1 "Noto Serif SC", serif; letter-spacing: -.06em; }
+    .subtitle { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.7; }
+    .moon-book { width: 136px; height: 92px; flex: 0 0 auto; position: relative; }
+    .moon-book .moon { position: absolute; width: 51px; height: 51px; right: 2px; top: 0; border-radius: 50%; background: var(--butter); box-shadow: inset -12px -4px 0 rgba(204,164,71,.15); }
+    .moon-book .book { position: absolute; width: 86px; height: 47px; right: 21px; bottom: 4px; border: 3px solid var(--ink); border-radius: 3px 8px 7px 3px; transform: rotate(-6deg); background: #fffaf0; box-shadow: 6px 6px 0 rgba(216,102,84,.23); }
+    .moon-book .book::before { content: ""; position: absolute; top: -3px; bottom: -3px; left: 39px; width: 3px; background: var(--ink); transform: skewY(2deg); }
+    .moon-book .book::after { content: "✦"; position: absolute; color: var(--coral); font-size: 18px; right: 10px; top: 10px; }
+
+    .ritual { margin: 4px 0 22px; border-radius: 18px; padding: 15px 19px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #fffaf0; background: var(--ink); box-shadow: 0 9px 0 rgba(35,54,66,.10); }
+    .ritual-copy { font-size: 14px; line-height: 1.45; }
+    .ritual-copy strong { color: var(--butter); font-weight: 800; }
+    .today-date { flex: 0 0 auto; border-left: 1px solid rgba(255,255,255,.25); padding-left: 16px; color: #dbe5d4; font: 500 12px/1.2 "DM Mono", monospace; text-align: right; }
+
+    .section-card { border: 1px solid rgba(218,201,176,.86); border-radius: 20px; padding: 21px; background: var(--card); box-shadow: var(--shadow); }
+    .section-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .section-heading > div:first-child { flex: 1 1 260px; min-width: 0; }
+    .section-heading h2 { margin: 0; font: 700 21px/1.2 "Noto Serif SC", serif; letter-spacing: -.045em; }
+    .section-heading p { margin: 5px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
+
+    .tonight { margin-bottom: 17px; padding: 0; overflow: hidden; }
+    .tonight-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 20px 21px; }
+    .tonight-date { color: var(--coral-dark); font: 500 12px/1 "DM Mono", monospace; letter-spacing: .04em; }
+    .tonight-title { margin: 6px 0 0; font: 700 22px/1.2 "Noto Serif SC", serif; letter-spacing: -.04em; }
+    .task-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .task-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; color: var(--ink); background: var(--sage-pale); font-size: 12px; font-weight: 800; }
+    .task-chip.new { color: #8d4b36; background: #f8e3bd; }
+    .task-chip.recommended { color: #6f614d; background: #f3ead9; border: 1px dashed #c9b894; }
+    .task-chip small { color: var(--ink-soft); font: 500 10px/1 "DM Mono", monospace; }
+    .task-empty { margin: 10px 0 0; color: var(--ink-soft); font-size: 13px; }
+    .sticker { position: relative; isolation: isolate; display: grid; place-items: center; width: 88px; height: 88px; border: 2px dashed #c8bba3; border-radius: 50%; color: #9a8f7d; background: #fffdf8; font: 800 11px/1.25 "Noto Serif SC", serif; text-align: center; transition: transform .18s, background .18s, color .18s, border .18s; }
+    .sticker:not(:disabled):hover { transform: rotate(-4deg) translateY(-1px); border-color: var(--coral); color: var(--coral-dark); }
+    .sticker:disabled { opacity: .58; }
+    .sticker.done { border: 0; color: white; background: linear-gradient(145deg, #8fbd78, #5d9364); box-shadow: 0 5px 0 #47754e, inset 0 0 0 5px rgba(235,248,222,.75); transform: rotate(-4deg); }
+    .sticker.done:disabled { opacity: 1; }
+    .sticker-center-check { display: grid; place-items: center; gap: 1px; width: 100%; height: 100%; transform: translateY(-1px); }
+    .sticker-center-check b { font: 800 31px/1 "Nunito", sans-serif; }
+    .sticker-center-check small { font-size: 9px; line-height: 1; font-weight: 800; }
+    .sticker.done:hover { transform: rotate(-1deg) translateY(-1px); filter: brightness(1.04); }
+    .notice { min-height: 19px; padding: 0 21px 15px; color: var(--sage-dark); font-size: 13px; font-weight: 800; }
+
+    .next-section { position: relative; isolation: isolate; overflow: hidden; padding: 0; }
+    .next-section::after { content: ""; position: absolute; z-index: -1; width: 180px; height: 180px; right: -72px; top: -100px; border-radius: 50%; background: rgba(243,214,138,.28); }
+    .next-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 21px 15px; border-bottom: 1px solid rgba(223,210,189,.7); }
+    .next-heading-copy { min-width: 0; }
+    .next-kicker { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 5px; color: var(--coral-dark); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+    .next-kicker::before { content: "1"; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; color: #fff; background: var(--coral); font: 800 11px/1 "DM Mono", monospace; }
+    .next-head h2 { margin: 0; font: 700 21px/1.2 "Noto Serif SC", serif; letter-spacing: -.045em; }
+    .next-head p { margin: 5px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
+    .next-rule { flex: 0 0 auto; padding: 7px 10px; border-radius: 999px; color: #496451; background: var(--sage-pale); font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .next-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(184px,.65fr) auto; gap: 12px; align-items: stretch; padding: 17px 21px 21px; }
+    .next-book { position: relative; display: grid; grid-template-columns: 52px minmax(0,1fr); gap: 13px; align-items: center; min-height: 72px; padding: 11px 15px 11px 12px; border: 1px solid #e4d5bc; border-radius: 14px; background: linear-gradient(135deg, #fffaf0, #fffdf8); box-shadow: inset 4px 0 0 var(--butter); }
+    .next-book-icon { position: relative; display: grid; place-items: center; width: 47px; height: 53px; border: 2px solid var(--ink); border-radius: 5px 9px 8px 5px; color: var(--coral); background: #fff3d4; box-shadow: 4px 4px 0 rgba(216,102,84,.18); font-size: 17px; transform: rotate(-3deg); }
+    .next-book-icon::after { content: ""; position: absolute; top: -2px; bottom: -2px; left: 8px; width: 2px; background: var(--ink); opacity: .75; }
+    .next-book-copy { min-width: 0; }
+    .next-book-label, label { display: block; margin-bottom: 5px; color: var(--ink-soft); font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+    .next-book-title { display: block; overflow-wrap: anywhere; color: var(--ink); font: 700 18px/1.25 "Noto Serif SC", serif; letter-spacing: -.025em; }
+    .next-book-meta { display: block; margin-top: 5px; color: #8c7758; font-size: 11px; font-weight: 700; }
+    .next-date-field { align-content: center; min-height: 72px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,253,248,.72); }
+    .field { display: grid; gap: 7px; }
+    input { width: 100%; height: 46px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 13px; color: var(--ink); background: #fffdf8; outline: none; transition: border-color .18s, box-shadow .18s; }
+    input:focus { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(216,102,84,.14); }
+    .primary { height: 46px; padding: 0 19px; border: 0; border-radius: 10px; color: #fff; background: var(--coral); box-shadow: 0 5px 0 var(--coral-dark); font-weight: 800; transition: transform .15s, box-shadow .15s, background .15s; }
+    .next-primary { align-self: stretch; min-height: 72px; padding: 0 22px; border-radius: 14px; }
+    .next-primary span { display: block; }
+    .next-primary small { display: block; margin-top: 4px; color: rgba(255,255,255,.78); font-size: 10px; font-weight: 700; }
+    .primary:hover { background: #e1725f; transform: translateY(-1px); box-shadow: 0 6px 0 var(--coral-dark); }
+    .primary:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--coral-dark); }
+    .primary:disabled { color: #9c9488; background: #d9d3c8; box-shadow: 0 5px 0 #b7afa2; }
+
+    .overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 17px 0; }
+    .stat { padding: 15px 17px; border-left: 3px solid var(--sage); border-radius: 10px; background: rgba(255,253,248,.58); }
+    .stat:nth-child(2) { border-color: var(--coral); }
+    .stat:nth-child(3) { border-color: var(--butter); }
+    .stat-label { color: var(--ink-soft); font-size: 12px; font-weight: 800; }
+    .stat-value { margin-top: 4px; font: 700 25px/1 "DM Mono", monospace; letter-spacing: -.06em; }
+
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(330px,.68fr); gap: 17px; align-items: start; margin-bottom: 40px; }
+    .schedule-heading { margin-bottom: 15px; }
+    .tools { display: flex; flex: 1 1 520px; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 7px; min-width: 0; }
+    .filter { border: 1px solid var(--line); border-radius: 999px; padding: 8px 11px; color: var(--ink-soft); background: rgba(255,253,248,.66); font-size: 13px; font-weight: 800; transition: .15s; }
+    .filter:hover, .filter.active { border-color: var(--ink); color: #fff; background: var(--ink); }
+    .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: #fffdf8; font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .icon-button:hover { background: var(--sage-pale); }
+    .icon-button .icon { font-size: 17px; font-weight: 500; line-height: 1; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,253,248,.72); }
+    table { width: 100%; min-width: 1200px; border-collapse: collapse; text-align: left; }
+    thead th { padding: 12px 11px; color: #536067; background: #e9dfce; font-size: 11px; font-weight: 800; letter-spacing: .05em; white-space: nowrap; }
+    thead th:first-child, tbody td:first-child { padding-left: 16px; }
+    tbody tr { border-top: 1px solid #eadfce; }
+    tbody tr:hover { background: #fffaf1; }
+    tbody td { padding: 13px 11px; vertical-align: middle; font-size: 13px; }
+    .schedule-index { color: #9a8972; font: 500 11px/1 "DM Mono", monospace; white-space: nowrap; }
+    .book-name { font-size: 14px; font-weight: 800; overflow-wrap: anywhere; }
+    .book-read-count { display: inline-flex; align-items: center; min-height: 24px; margin-left: 7px; padding: 0 8px; border-radius: 999px; color: #45685c; background: #e6ecdf; font: 800 11px/1 "DM Mono", monospace; white-space: nowrap; }
+    .start-date { color: var(--ink-soft); font: 500 11px/1.35 "DM Mono", monospace; white-space: nowrap; }
+    .review-date { display: inline-flex; align-items: center; justify-content: center; min-width: 82px; min-height: 40px; padding: 0 9px; border-radius: 9px; color: var(--ink); background: var(--sage-pale); font: 500 11px/1 "DM Mono", monospace; white-space: nowrap; }
+    .review-date.today { color: #fff; background: var(--coral); box-shadow: 0 3px 0 var(--coral-dark); }
+    .review-date.past { color: #818980; background: #f0efe8; text-decoration: line-through; }
+    .review-date.same-day-review { color: #817765; background: #f3eee4; border: 1px dashed #c9b894; }
+    .row-actions { display: flex; gap: 3px; }
+    .edit, .delete { border: 0; border-radius: 7px; padding: 7px 8px; background: transparent; font-weight: 800; }
+    .edit { color: #4d716c; }
+    .edit:hover { color: #35564f; background: var(--sage-pale); }
+    .delete { color: #a0645c; }
+    .delete:hover { color: var(--coral-dark); background: #f8dfda; }
+    .mobile-schedules { display: none; }
+    .empty { padding: 34px 18px; border: 1px dashed var(--line); border-radius: 14px; color: var(--ink-soft); background: rgba(255,253,248,.55); text-align: center; }
+    .empty span { display: block; margin-bottom: 7px; color: var(--coral); font-size: 28px; }
+    .empty strong { display: block; margin-bottom: 5px; color: var(--ink); font-family: "Noto Serif SC", serif; }
+    .empty p { margin: 0; font-size: 13px; }
+
+    .queue-card { position: sticky; top: 16px; padding: 0; overflow: hidden; }
+    .queue-top { padding: 20px 20px 14px; background: linear-gradient(135deg, #f8e4ae, #fbf2db 70%); }
+    .queue-top h2 { margin: 0; font: 700 21px/1.2 "Noto Serif SC", serif; letter-spacing: -.045em; }
+    .queue-top p { margin: 5px 0 0; color: #6d6253; font-size: 13px; line-height: 1.55; }
+    .queue-count { display: inline-flex; margin-top: 11px; padding: 5px 8px; border-radius: 999px; color: #775b32; background: rgba(255,255,255,.6); font: 500 11px/1 "DM Mono", monospace; }
+    .queue-tools { display: grid; gap: 8px; margin-top: 13px; }
+    .queue-search, .queue-add-form { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+    .queue-search { grid-template-columns: 1fr; }
+    .queue-tools input { height: 40px; border-color: rgba(178,151,105,.52); background: rgba(255,253,248,.88); font-size: 13px; }
+    .queue-tools input:focus { border-color: var(--coral); background: #fffdf8; }
+    .queue-add-button { min-width: 58px; height: 40px; border: 0; border-radius: 9px; color: #fff; background: var(--sage-dark); font-size: 12px; font-weight: 800; box-shadow: 0 3px 0 #3e5d45; }
+    .queue-add-button:hover { background: #62836a; }
+    .queue-no-result { padding: 28px 14px; color: var(--ink-soft); font-size: 12px; line-height: 1.6; text-align: center; }
+    .queue-search-hint { margin: 7px 1px 0; color: #8b7759; font-size: 10px; line-height: 1.4; }
+    .queue-list { max-height: 612px; margin: 0; padding: 8px; overflow: auto; list-style: none; scrollbar-color: #c9b893 transparent; }
+    .queue-item { display: grid; grid-template-columns: 31px 26px minmax(0,1fr) auto; gap: 4px; align-items: center; min-height: 47px; padding: 5px 3px; border-bottom: 1px solid #f0e7d7; background: #fffdf8; transition: opacity .15s, transform .15s, box-shadow .15s; }
+    .queue-item:last-child { border-bottom: 0; }
+    .queue-item.dragging { opacity: .58; border-radius: 9px; box-shadow: 0 0 0 2px var(--coral); transform: scale(.985); }
+    .drag-handle { touch-action: none; display: grid; place-items: center; width: 31px; height: 38px; border: 0; border-radius: 8px; color: #9a8972; background: transparent; font-size: 20px; letter-spacing: -4px; }
+    .drag-handle:hover { color: var(--coral-dark); background: #f8e9df; }
+    .queue-index { color: #a5947b; font: 500 11px/1 "DM Mono", monospace; }
+    .queue-title { min-width: 0; overflow-wrap: anywhere; font-size: 13px; font-weight: 800; }
+    .queue-actions { display: flex; flex-wrap: nowrap; justify-content: flex-end; gap: 2px; white-space: nowrap; }
+    .queue-actions button { flex: 0 0 28px; width: 28px; min-width: 28px; padding: 0; font-size: 16px; }
+    .queue-pin { display: grid; place-items: center; min-width: 38px; height: 32px; padding: 0 5px; border: 0; border-radius: 7px; color: #7a6747; background: transparent; font-size: 12px; font-weight: 800; }
+    .queue-pin:hover:not(:disabled) { color: #6a4e26; background: #fff0c8; }
+    .queue-pin:disabled { opacity: .35; }
+    .queue-bottom { display: grid; place-items: center; min-width: 38px; height: 32px; padding: 0 5px; border: 0; border-radius: 7px; color: #7a6747; background: transparent; font-size: 12px; font-weight: 800; }
+    .queue-bottom:hover:not(:disabled) { color: #6a4e26; background: #fff0c8; }
+    .queue-bottom:disabled { opacity: .35; }
+    .move { display: grid; place-items: center; width: 27px; height: 32px; border: 0; border-radius: 7px; color: #6b7c73; background: transparent; font-size: 16px; }
+    .move:hover:not(:disabled) { color: #35564f; background: var(--sage-pale); }
+    .move:disabled { opacity: .26; }
+    .queue-delete { display: grid; place-items: center; width: 29px; height: 32px; margin-left: 2px; border: 0; border-radius: 7px; color: #a0645c; background: transparent; font-size: 12px; font-weight: 800; }
+    .queue-delete:hover { color: var(--coral-dark); background: #f8dfda; }
+    .queue-foot { padding: 12px 20px 16px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 11px; line-height: 1.55; }
+    .queue-foot b { color: var(--ink); }
+
+    .note { margin: 16px 2px 0; color: var(--ink-soft); font-size: 12px; line-height: 1.7; }
+    .note b { color: var(--ink); }
+    footer { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0 30px; border-top: 1px solid rgba(193,174,145,.55); color: #7b817e; font-size: 12px; }
+    .footer-link { margin-left: 4px; padding: 0; border: 0; color: var(--coral-dark); background: transparent; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+
+    [data-calendar-input] { cursor: pointer; padding-right: 38px; background-image: linear-gradient(45deg, transparent 50%, var(--sage-dark) 50%), linear-gradient(135deg, var(--sage-dark) 50%, transparent 50%); background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+    .calendar-picker { position: fixed; z-index: 30; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(31,43,47,.38); backdrop-filter: blur(3px); }
+    .calendar-card { width: min(100%, 380px); padding: 17px; border: 1px solid rgba(218,201,176,.95); border-radius: 18px; background: #fffdf8; box-shadow: 0 24px 65px rgba(30,38,40,.27); }
+    .calendar-head { display: grid; grid-template-columns: 42px minmax(0,1fr) 42px 34px; gap: 5px; align-items: center; margin-bottom: 13px; }
+    .calendar-title { color: var(--ink); font: 700 17px/1.2 "Noto Serif SC", serif; text-align: center; }
+    .calendar-nav, .calendar-close { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: #fffaf1; font-size: 19px; }
+    .calendar-close { width: 34px; height: 34px; border-radius: 50%; color: var(--ink-soft); font-size: 20px; }
+    .calendar-nav:hover, .calendar-close:hover { color: var(--coral-dark); background: #f8e7dc; }
+    .calendar-weekdays, .calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .calendar-weekdays { margin-bottom: 5px; }
+    .calendar-weekdays span { padding: 5px 0; color: var(--ink-soft); font-size: 11px; font-weight: 800; text-align: center; }
+    .calendar-weekdays span:nth-child(6), .calendar-weekdays span:nth-child(7) { color: var(--coral-dark); }
+    .calendar-day { aspect-ratio: 1; min-width: 0; border: 0; border-radius: 50%; color: var(--ink); background: transparent; font: 700 12px/1 "Nunito", sans-serif; }
+    .calendar-day:hover { background: var(--sage-pale); }
+    .calendar-day.other-month { color: #b8b3a9; }
+    .calendar-day.weekend:not(.selected) { color: var(--coral-dark); }
+    .calendar-day.today { box-shadow: inset 0 0 0 1.5px var(--sage); }
+    .calendar-day.selected { color: #fff; background: var(--coral); box-shadow: 0 3px 0 var(--coral-dark); }
+    .calendar-foot { display: flex; justify-content: center; margin-top: 11px; }
+    .calendar-today { height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--sage-dark); background: var(--sage-pale); font-size: 12px; font-weight: 800; }
+    .calendar-today:hover { color: #fff; background: var(--sage-dark); }
+
+    .modal { position: fixed; z-index: 10; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(31,43,47,.42); backdrop-filter: blur(3px); }
+    .modal-card { width: min(100%, 460px); padding: 22px; border: 1px solid rgba(218,201,176,.95); border-radius: 18px; background: #fffdf8; box-shadow: 0 26px 70px rgba(30,38,40,.28); }
+    .modal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .modal-top h2 { margin: 0; font: 700 22px/1.2 "Noto Serif SC", serif; letter-spacing: -.04em; }
+    .modal-top p { margin: 5px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+    .modal-close { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink-soft); background: #fffdf8; font-size: 22px; line-height: 1; }
+    .modal-close:hover { color: var(--coral-dark); background: #f8dfda; }
+    .edit-form { display: grid; gap: 14px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 5px; }
+    .secondary { height: 46px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink-soft); background: #fffdf8; font-weight: 800; }
+    .secondary:hover { color: var(--ink); background: var(--paper-deep); }
+    .backup-modal-card { width: min(100%, 620px); max-height: calc(100dvh - 40px); overflow-y: auto; }
+    .backup-sections { display: grid; gap: 18px; }
+    .backup-section { display: grid; gap: 10px; }
+    .backup-section + .backup-section { padding-top: 18px; border-top: 1px solid var(--line); }
+    .backup-section h3 { margin: 0; color: var(--ink); font: 700 17px/1.3 "Noto Serif SC", serif; }
+    .backup-section p { margin: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.65; }
+    .backup-text { width: 100%; min-height: 118px; resize: vertical; padding: 12px; border: 1px solid var(--line); border-radius: 11px; color: var(--ink); background: #fffaf1; font: 500 12px/1.5 "DM Mono", monospace; overflow-wrap: normal; }
+    .backup-text:focus { border-color: var(--sage-dark); box-shadow: 0 0 0 3px rgba(91,124,115,.12); outline: none; }
+    .backup-section-actions { display: flex; justify-content: flex-end; gap: 9px; }
+    .backup-warning { padding: 10px 12px; border-radius: 10px; color: #80554e !important; background: #fce9e4; }
+    .sync-modal-card { width: min(100%, 560px); }
+    .sync-status-card { display: grid; gap: 5px; margin-bottom: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fffaf1; }
+    .sync-status-card strong { color: var(--ink); font-size: 14px; }
+    .sync-status-card span { color: var(--ink-soft); font-size: 12px; line-height: 1.55; }
+    .sync-form { display: grid; gap: 14px; }
+    .sync-form .field small { display: block; margin-top: 6px; color: var(--ink-soft); font-size: 11px; line-height: 1.5; }
+    .sync-form-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .sync-form-actions .primary, .sync-form-actions .secondary { width: 100%; }
+    .sync-danger { color: #80554e; background: #fff5f1; }
+    .sync-toolbar-button[data-state="synced"] { color: #315c3e; background: #e1f0dc; }
+    .sync-toolbar-button[data-state="saving"] { color: #7e581b; background: #fff0c9; }
+    .sync-toolbar-button[data-state="error"] { color: #8f4038; background: #fce5e0; }
+
+    .tonight-load { margin: 5px 0 0; color: var(--sage-dark); font-size: 12px; font-weight: 800; }
+    .schedule-drop-zone { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 0 0 12px; padding: 10px 14px; border: 1.5px dashed #b9a98c; border-radius: 12px; color: #786d5c; background: rgba(255,253,248,.64); font-size: 12px; font-weight: 800; text-align: center; transition: .16s; }
+    .schedule-drop-zone.is-over { border-color: var(--coral); color: var(--coral-dark); background: #fff0e9; box-shadow: inset 0 0 0 2px rgba(216,102,84,.12); transform: scale(1.01); }
+    .date-sticker-wrap { display: inline-grid; justify-items: center; gap: 5px; min-width: 58px; vertical-align: middle; }
+    .date-sticker { position: relative; isolation: isolate; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; transform: rotate(-3deg); overflow: visible; }
+    .date-sticker::after { content: ""; position: absolute; z-index: -1; width: 9px; height: 6px; border-radius: 50%; top: 8px; left: 9px; background: rgba(255,255,255,.48); transform: rotate(-22deg); }
+    .first-sticker { color: #7e581b; background: linear-gradient(145deg, #fff0a7, #edc354); box-shadow: 0 4px 0 #bd8e32, inset 0 0 0 3px rgba(255,253,226,.9); }
+    .complete-sticker { color: #315c3e; background: linear-gradient(145deg, #d8f1ce, #8fc78e); box-shadow: 0 4px 0 #4e8558, inset 0 0 0 3px rgba(244,255,238,.9); }
+    .sticker-art { display: grid; place-items: center; width: 48px; height: 48px; }
+    .sticker-art svg { display: block; width: 48px; height: 48px; overflow: visible; }
+    .mini-check-badge { position: absolute; z-index: 2; right: -3px; bottom: -2px; display: grid; place-items: center; width: 18px; height: 18px; border: 2px solid #fffdf8; border-radius: 50%; color: #fff; background: #4f9660; box-shadow: 0 2px 0 #357044; font: 800 12px/1 "Nunito", sans-serif; transform: rotate(3deg); }
+    .sticker-date { color: var(--ink-soft); font: 500 10px/1 "DM Mono", monospace; white-space: nowrap; }
+    .schedule-date-button { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 10px; color: inherit; background: transparent; font: inherit; vertical-align: middle; cursor: pointer; transition: color .16s ease, background-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+    .schedule-date-button.review-date { display: inline-flex; align-items: center; justify-content: center; min-width: 82px; min-height: 40px; padding: 0 9px; }
+    .schedule-date-button.review-date:hover { color: #304c3a; background: #d8e4d1; transform: translateY(-1px); }
+    .schedule-date-button.review-date.today:hover { color: #fff; background: #c95445; box-shadow: 0 4px 0 #963832; }
+    .schedule-date-button.review-date.past:hover { color: #6f776f; background: #e7e6de; }
+    .schedule-date-button:not(.review-date):hover { transform: translateY(-1px); }
+    .schedule-date-button:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+    .schedule-date-button .date-sticker-wrap { pointer-events: none; }
+    .review-date { cursor: pointer; }
+    .review-editor { padding-top: 2px; }
+    .review-editor-title { color: var(--ink); font: 700 16px/1.2 "Noto Serif SC", serif; }
+    .review-editor-copy { margin: 5px 0 10px; color: var(--ink-soft); font-size: 12px; line-height: 1.55; }
+    .review-date-editor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .review-edit-item { min-width: 0; padding: 9px; border: 1px solid #eadfce; border-radius: 10px; background: #fffaf2; }
+    .review-edit-item .review-edit-label { display: block; margin-bottom: 6px; color: var(--ink-soft); font-size: 11px; font-weight: 800; }
+    .review-edit-item input[type="date"] { height: 38px; padding: 7px 8px; font-size: 13px; }
+    .review-complete { display: flex; align-items: center; gap: 5px; margin: 8px 0 0; color: var(--sage-dark); font-size: 11px; font-weight: 800; }
+    .review-complete input { width: 16px; height: 16px; margin: 0; accent-color: var(--coral); }
+    .date-with-checkbox { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+    .date-with-checkbox input[type="text"] { min-width: 0; }
+    .first-complete { display: inline-flex; align-items: center; gap: 5px; margin: 0; color: var(--sage-dark); font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .first-complete input { width: 17px; height: 17px; margin: 0; accent-color: var(--coral); }
+
+    @media (max-width: 1180px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .queue-card { position: static; }
+      .queue-list { max-height: 440px; }
+    }
+    /* iMac / wide desktop layout: use the larger canvas without making the
+       schedule table feel stretched or leaving a large empty margin. */
+    @media (min-width: 1400px) {
+      .shell { width: min(1480px, calc(100% - 72px)); }
+      header { padding-top: 52px; }
+      .masthead { gap: 42px; }
+      .content-grid { grid-template-columns: minmax(0, 1.55fr) minmax(370px, .65fr); gap: 24px; }
+      .section-card { padding: 27px; }
+      .tonight { padding: 0; }
+      .tonight-main { padding: 25px 27px; }
+      .notice { padding: 0 27px 18px; }
+      .next-head { padding: 23px 27px 19px; }
+      .next-grid { grid-template-columns: minmax(0, 1.4fr) minmax(220px, .6fr) auto; gap: 16px; padding: 22px 27px 27px; }
+      .schedule-heading { margin-bottom: 19px; }
+      .queue-card { padding: 0; }
+      .queue-top { padding: 25px 25px 18px; }
+      .queue-list { max-height: 690px; padding: 10px; }
+      .queue-foot { padding: 15px 25px 19px; }
+      table { min-width: 1200px; }
+      thead th { padding: 14px 13px; font-size: 12px; }
+      tbody td { padding: 16px 13px; font-size: 14px; }
+      .book-name { font-size: 15px; }
+      .review-date { min-width: 92px; min-height: 44px; }
+    }
+    @media (max-width: 670px) {
+      .shell { width: min(100% - 24px, 1200px); }
+      header { padding: 26px 0 17px; }
+      .masthead { align-items: center; gap: 8px; }
+      h1 { font-size: 31px; }
+      .subtitle { max-width: 25ch; font-size: 13px; }
+      .moon-book { transform: scale(.66); transform-origin: right center; margin-right: -22px; }
+      .ritual { margin-bottom: 16px; padding: 14px 15px; border-radius: 15px; }
+      .ritual-copy { font-size: 13px; }
+      .today-date { display: none; }
+      .section-card { padding: 17px; border-radius: 16px; }
+      .tonight { padding: 0; }
+      .tonight-main { grid-template-columns: minmax(0, 1fr) 74px; gap: 12px; padding: 17px; }
+      .tonight-title { font-size: 20px; }
+      .sticker { width: 70px; height: 70px; font-size: 10px; }
+      .sticker.done::before { font-size: 24px; }
+      .task-list { gap: 6px; margin-top: 10px; }
+      .task-chip { padding: 6px 8px; font-size: 11px; }
+      .notice { padding: 0 17px 13px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 5px; }
+      .next-head { align-items: flex-start; padding: 16px 17px 13px; }
+      .next-head p { max-width: 28ch; }
+      .next-rule { margin-top: 2px; padding: 6px 8px; font-size: 10px; }
+      .next-grid { grid-template-columns: 1fr; gap: 10px; padding: 13px 17px 18px; }
+      .next-book { min-height: 78px; padding: 12px 13px 12px 11px; }
+      .next-book-title { font-size: 17px; }
+      .next-date-field { min-height: 0; padding: 10px 11px 11px; }
+      input { height: 48px; font-size: 16px; }
+      .primary { width: 100%; height: 48px; }
+      .next-primary { min-height: 52px; height: 52px; }
+      .next-primary small { display: inline; margin: 0 0 0 5px; }
+      .overview { gap: 8px; margin: 15px 0; }
+      .stat { min-width: 0; padding: 13px 10px; }
+      .stat-label { font-size: 11px; line-height: 1.2; }
+      .stat-value { font-size: 21px; }
+      .content-grid { gap: 15px; }
+      .schedule-heading { margin-bottom: 13px; }
+      .schedule-heading > div:first-child { min-width: 0; }
+      .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 7px; margin-top: 12px; }
+      .tools > button { width: 100%; min-width: 0; min-height: 44px; }
+      .filter { padding: 9px 7px; font-size: 12px; }
+      .date-filter-button { grid-column: 1 / -1; }
+      .icon-button { padding: 0 8px; overflow: hidden; text-overflow: ellipsis; }
+      .refresh-plan-button { grid-column: 1 / -1; }
+      .table-wrap { display: none; }
+      .mobile-schedules { display: grid; min-width: 0; gap: 10px; }
+      .mobile-card { min-width: 0; max-width: 100%; padding: 15px; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,253,248,.8); box-shadow: 0 8px 20px rgba(67,51,35,.06); }
+      .mobile-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      .book-kicker { margin: 0; color: var(--ink-soft); font: 500 11px/1.3 "DM Mono", monospace; }
+      .mobile-card h3 { margin: 2px 0 0; overflow-wrap: anywhere; font-size: 16px; line-height: 1.35; }
+      .mobile-title-group { display: flex; flex: 1 1 auto; align-items: center; gap: 11px; min-width: 0; }
+      .mobile-title-group > div:last-child { min-width: 0; }
+      .mobile-title-group h3 { min-width: 0; overflow-wrap: anywhere; }
+      .mobile-book-title { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+      .mobile-book-title h3 { margin-right: 0; }
+      .mobile-book-title .book-read-count { margin-left: 0; }
+      .mobile-card-actions { display: flex; flex: 0 0 auto; gap: 2px; margin: -5px -5px 0 0; }
+      .mobile-card-actions .edit, .mobile-card-actions .delete { min-width: 44px; min-height: 44px; padding: 8px; font-size: 13px; }
+      .mobile-divider { height: 1px; margin: 14px 0 11px; background: #ebe0ce; }
+      .mobile-review-label { color: var(--ink-soft); font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+      .mobile-dates { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+      .mobile-dates .review-date { min-width: 92px; min-height: 44px; padding: 0 10px; font-size: 11px; }
+      .empty { padding: 34px 16px; }
+      .queue-card { padding: 0; }
+      .queue-top { padding: 17px 17px 13px; }
+      .queue-tools { margin-top: 12px; }
+      .queue-tools input { height: 44px; font-size: 16px; }
+      .queue-add-button { height: 44px; min-width: 64px; }
+      .queue-list { max-height: 500px; padding: 6px 8px; }
+      .queue-item { grid-template-columns: 38px 26px minmax(0,1fr) auto; min-height: 51px; }
+      .queue-actions { max-width: none; gap: 1px; }
+      .queue-actions button { flex-basis: 30px; width: 30px; min-width: 30px; }
+      .drag-handle { width: 38px; height: 44px; font-size: 22px; }
+      .move { width: 34px; height: 40px; }
+      .queue-pin, .queue-bottom { min-width: 44px; height: 40px; font-size: 13px; }
+      .queue-delete { width: 40px; height: 40px; margin-left: 1px; font-size: 13px; }
+      .queue-foot { padding: 11px 17px 15px; }
+      .schedule-drop-zone { min-height: 58px; margin-bottom: 11px; font-size: 12px; }
+      .date-sticker { width: 52px; height: 52px; }
+      .sticker-art, .sticker-art svg { width: 46px; height: 46px; }
+      .sticker-date { font-size: 10px; }
+      .review-date-editor { grid-template-columns: 1fr; gap: 8px; }
+      .review-edit-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 9px; }
+      .review-edit-item .review-edit-label { grid-column: 1 / -1; }
+      .review-complete { margin: 0; white-space: nowrap; }
+      .calendar-picker { align-items: end; padding: 0; }
+      .calendar-card { width: 100%; padding: 19px 16px calc(20px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; }
+      .calendar-day { font-size: 13px; }
+      .modal { align-items: end; padding: 0; }
+      .modal-card { width: 100%; padding: 21px 18px calc(21px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; }
+      .edit-modal-card { display: flex; flex-direction: column; max-height: 92dvh; padding: 0; overflow: hidden; }
+      .edit-modal-card .modal-top { flex: 0 0 auto; margin: 0; padding: 19px 18px 14px; border-bottom: 1px solid var(--line); background: #fffdf8; }
+      .edit-modal-card .edit-form { min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 14px 18px 0; }
+      .edit-modal-card .modal-actions { position: sticky; z-index: 2; bottom: 0; flex: 0 0 auto; margin: 2px -18px 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,253,248,.97); box-shadow: 0 -8px 20px rgba(67,51,35,.08); }
+      .backup-modal-card { max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+      .backup-text { min-height: 108px; resize: none; font-size: 16px; line-height: 1.5; }
+      .backup-section:last-child .backup-section-actions { position: sticky; z-index: 2; bottom: 0; margin: 0 -1px; padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,253,248,.97); box-shadow: 0 -8px 20px rgba(67,51,35,.07); }
+      .modal-close { width: 44px; height: 44px; }
+      .modal-actions .secondary { flex: 1; }
+      .modal-actions .primary { flex: 1.25; width: auto; }
+      .backup-section-actions { display: grid; grid-template-columns: 1fr; }
+      .backup-section-actions .primary, .backup-section-actions .secondary { width: 100%; }
+      .sync-form-actions { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 4px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+    }
+    @media (max-width: 370px) {
+      .shell { width: min(100% - 16px, 1200px); }
+      .section-card { padding: 14px; }
+      .mobile-card { padding: 12px; }
+      .mobile-card-head { gap: 7px; }
+      .mobile-title-group { gap: 7px; }
+      .mobile-card-actions .edit, .mobile-card-actions .delete { min-width: 38px; padding: 6px; font-size: 12px; }
+      .mobile-dates .review-date { min-width: 86px; padding: 0 7px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <div class="masthead">
+      <div>
+        <a class="back-workbench" href="./index.html">← 返回工作台</a>
+        <div class="eyebrow">Pearson Star · 1</div>
+        <h1>培生词汇妙趣屋</h1>
+        <p class="subtitle">按自己的顺序慢慢读，让每次重逢都有安排。</p>
+      </div>
+      <div class="moon-book" aria-hidden="true"><i class="moon"></i><i class="book"></i></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="ritual" aria-label="使用提示">
+      <div class="ritual-copy"><strong>每天 1 本新书，复习最多 4 本旧书。</strong> 前期复习书不足时不提前凑数；完成当天任务后，贴一枚圆形贴纸。</div>
+      <time class="today-date" id="todayLabel"></time>
+    </section>
+
+    <section class="section-card tonight" aria-labelledby="tonightHeading">
+      <div class="tonight-main">
+        <div>
+          <div class="tonight-date" id="tonightDate"></div>
+          <h2 class="tonight-title" id="tonightHeading">今晚的小任务</h2>
+          <p class="tonight-load" id="tonightLoad"></p>
+          <div class="task-list" id="tonightTasks"></div>
+          <p class="task-empty" id="tonightEmpty"></p>
+        </div>
+        <button class="sticker" id="checkInButton" type="button" aria-pressed="false"><span>完成后<br>贴贴纸</span></button>
+      </div>
+      <div class="notice" id="notice" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="section-card next-section" aria-labelledby="nextHeading">
+      <div class="next-head">
+        <div class="next-heading-copy"><span class="next-kicker">今晚的新书</span><h2 id="nextHeading">安排下一本</h2><p>书单排在第一位的绘本，会自动来到这里。</p></div>
+        <span class="next-rule">每天 1 本</span>
+      </div>
+      <form class="next-grid" id="nextForm">
+        <div class="next-book"><span class="next-book-icon" aria-hidden="true">✦</span><div class="next-book-copy"><span class="next-book-label">接下来读</span><span class="next-book-title" id="nextBookTitle">—</span><span class="next-book-meta" id="nextBookMeta">从待学习书单中自动选择</span></div></div>
+        <div class="field next-date-field"><label for="firstDate">哪天第一次读？</label><input id="firstDate" type="text" data-calendar-input readonly required /></div>
+        <button class="primary next-primary" id="scheduleButton" type="submit"><span>安排这本书</span><small>自动生成复习日期</small></button>
+      </form>
+    </section>
+
+    <section class="overview" aria-label="学习进度">
+      <div class="stat"><div class="stat-label">已安排绘本</div><div class="stat-value" id="bookCount">0</div></div>
+      <div class="stat"><div class="stat-label">今晚要读</div><div class="stat-value" id="tonightCount">0</div></div>
+      <div class="stat"><div class="stat-label">待学习绘本</div><div class="stat-value" id="queueCount">0</div></div>
+    </section>
+
+    <div class="content-grid">
+      <section class="section-card" aria-labelledby="scheduleHeading">
+        <div class="section-heading schedule-heading">
+          <div><h2 id="scheduleHeading">已安排的复习日程</h2><p>每本书都显示具体日期；手机端会自动切换为卡片。</p></div>
+          <div class="tools" aria-label="日程筛选">
+            <button class="filter active" type="button" data-filter="all">全部</button>
+            <button class="filter" type="button" data-filter="tonight">今晚</button>
+            <button class="filter date-filter-button" id="dateFilterButton" type="button" data-filter="date" data-calendar-input data-filter-date value="" aria-label="选择日期筛选复习日程" title="选择日期查看当天相关绘本">选择日期</button>
+            <button class="icon-button refresh-plan-button" type="button" id="refreshPlanButton" title="按记忆曲线重新安排未完成复习" aria-label="刷新计划"><span class="icon" aria-hidden="true">↻</span>刷新计划</button>
+            <button class="icon-button sync-toolbar-button" type="button" id="syncButton" data-state="local" title="设置跨设备云端同步" aria-label="云端同步"><span class="icon" aria-hidden="true">☁</span><span id="syncButtonText">云端同步</span></button>
+            <button class="icon-button" type="button" id="importButton" title="从备份恢复当前记录" aria-label="从备份恢复当前记录"><span class="icon" aria-hidden="true">⇧</span>恢复备份</button>
+            <button class="icon-button" type="button" id="exportButton" title="导出备份，可迁移到网页版" aria-label="导出备份，可迁移到网页版"><span class="icon" aria-hidden="true">⇩</span>导出备份</button>
+            <button class="icon-button" type="button" id="textBackupButton" title="适合企业微信的复制与粘贴迁移" aria-label="手机迁移记录"><span class="icon" aria-hidden="true">⧉</span>手机迁移</button>
+          </div>
+        </div>
+        <div class="schedule-drop-zone" id="scheduleDropZone" role="status">从待学习书单拖一本到这里，会自动放到已安排日程的最后，再填写首次学习日期。</div>
+        <div class="table-wrap" id="tableWrap">
+    <table>
+            <thead><tr><th>序号</th><th>绘本</th><th>首次学习</th><th>第1次复习</th><th>第2次复习</th><th>第3次复习</th><th>第4次复习</th><th>第5次复习</th><th>第6次复习</th><th>第7次复习</th><th>第8次复习</th><th>第9次复习</th><th>第10次复习</th><th>操作</th></tr></thead>
+            <tbody id="bookRows"></tbody>
+          </table>
+        </div>
+        <div class="mobile-schedules" id="mobileSchedules"></div>
+        <div class="empty" id="emptyState"><span>▱</span><strong>从书单里的第一本开始</strong><p>填写首次学习日期，后面的具体复习日会自动排好。</p></div>
+        <p class="note"><b>阅读安排：</b>首次学习当天可阅读 1 次，之后按 1、3、6、14、30、60、90、120、180 天记忆节点安排。每天最多新学 1 本、复习 4 本；超出的未完成阅读顺延。</p>
+      </section>
+
+      <aside class="section-card queue-card" aria-labelledby="queueHeading">
+        <div class="queue-top">
+          <h2 id="queueHeading">待学习书单</h2><p>已按你的两个表预填，也可以搜索或手动加入其他绘本。</p>
+          <div class="queue-tools">
+            <div class="queue-search"><input id="queueSearch" type="search" autocomplete="off" placeholder="搜索绘本名称…" aria-label="搜索待学习绘本" /></div>
+            <form class="queue-add-form" id="queueAddForm"><input id="newQueueTitle" type="text" maxlength="80" autocomplete="off" placeholder="输入新绘本标题" aria-label="新增绘本标题" required /><button class="queue-add-button" type="submit">新增</button></form>
+          </div>
+          <p class="queue-search-hint">搜索结果也可以直接置顶；清空搜索后可继续拖动或使用箭头。</p>
+          <span class="queue-count" id="queueCountBadge">0 本待学习</span>
+        </div>
+        <ol class="queue-list" id="queueList" aria-label="待学习绘本顺序"></ol>
+        <div class="queue-foot"><b>小提示：</b>临时想换一本到前面，直接拖动它；“安排下一本”只会取书单第一本。</div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="shell"><span id="storageStatus">当前使用本地保存；开启云端同步后可跨设备使用。</span><span>建议仍定期导出备份，避免误操作。</span><span id="migrationHint" hidden>准备改用外链？<button class="footer-link" id="migrateButton" type="button">直接带上当前记录</button></span></footer>
+  <input id="importInput" type="file" accept="application/json,.json" hidden />
+
+  <div class="calendar-picker" id="calendarPicker" hidden role="dialog" aria-modal="true" aria-labelledby="calendarTitle">
+    <div class="calendar-card">
+      <div class="calendar-head"><button class="calendar-nav" id="calendarPrev" type="button" aria-label="上个月">‹</button><div class="calendar-title" id="calendarTitle"></div><button class="calendar-nav" id="calendarNext" type="button" aria-label="下个月">›</button><button class="calendar-close" id="calendarClose" type="button" aria-label="关闭日期选择器">×</button></div>
+      <div class="calendar-weekdays" aria-label="星期"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+      <div class="calendar-days" id="calendarDays"></div>
+      <div class="calendar-foot"><button class="calendar-today" id="calendarToday" type="button">选择今天</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="editModal" hidden role="dialog" aria-modal="true" aria-labelledby="editHeading">
+    <div class="modal-card edit-modal-card">
+      <div class="modal-top"><div><h2 id="editHeading">编辑这本绘本</h2><p>保存后，全部复习日期会按新的首次学习日期重新计算。</p></div><button class="modal-close" type="button" data-close-edit aria-label="关闭编辑窗口">×</button></div>
+      <form class="edit-form" id="editForm">
+        <div class="field"><label for="editTitle">绘本标题</label><input id="editTitle" type="text" required maxlength="80" autocomplete="off" /></div>
+        <div class="field"><label for="editDate">首次学习日期</label><div class="date-with-checkbox"><input id="editDate" type="text" data-calendar-input readonly required /><label class="first-complete"><input id="editFirstCompleted" type="checkbox" />已学习</label></div></div>
+        <div class="review-editor"><div class="review-editor-title">复习记录</div><p class="review-editor-copy">可以补填过去的复习日期，并勾选“已复习”；特殊情况下，复习日期也可以与首次学习日期相同。其他日期仍按记忆曲线重新计算。</p><div class="review-date-editor" id="reviewDateEditor"></div></div>
+        <div class="modal-actions"><button class="secondary" type="button" data-close-edit>取消</button><button class="primary" type="submit">保存并重算</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="backupModal" hidden role="dialog" aria-modal="true" aria-labelledby="backupHeading">
+    <div class="modal-card backup-modal-card">
+      <div class="modal-top"><div><h2 id="backupHeading">手机迁移记录</h2><p>不依赖文件下载，适合企业微信等内置浏览器。</p></div><button class="modal-close" type="button" data-close-backup aria-label="关闭手机迁移窗口">×</button></div>
+      <div class="backup-sections">
+        <section class="backup-section" aria-labelledby="copyBackupHeading">
+          <h3 id="copyBackupHeading">1. 在有记录的手机上复制</h3>
+          <p>下面是当前浏览器里的完整记录，包含已安排绘本、待学习书单和完成状态。点击复制后，可以通过企业微信发给自己。</p>
+          <textarea class="backup-text" id="backupText" readonly aria-label="当前完整备份文本"></textarea>
+          <div class="backup-section-actions"><button class="primary" id="copyBackupButton" type="button">复制完整记录</button></div>
+        </section>
+        <section class="backup-section" aria-labelledby="pasteBackupHeading">
+          <h3 id="pasteBackupHeading">2. 在另一台设备上粘贴恢复</h3>
+          <p>复制上面的整段文字，在另一台设备打开本页面后粘贴到这里，再点击恢复。</p>
+          <textarea class="backup-text" id="restoreText" aria-label="粘贴完整备份文本" placeholder="在这里长按并粘贴完整记录……"></textarea>
+          <p class="backup-warning">恢复前会再次确认。它只替换当前设备、当前浏览器中的记录，不会删除原手机里的数据。</p>
+          <div class="backup-section-actions"><button class="primary" id="restoreTextButton" type="button">检查并恢复到当前设备</button></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="syncModal" hidden role="dialog" aria-modal="true" aria-labelledby="syncHeading">
+    <div class="modal-card sync-modal-card">
+      <div class="modal-top"><div><h2 id="syncHeading">跨设备云端同步</h2><p>手机、电脑、Safari 和企业微信使用同一同步码与密码，就能看到同一份记录。</p></div><button class="modal-close" type="button" data-close-sync aria-label="关闭云端同步窗口">×</button></div>
+      <div class="sync-status-card"><strong id="syncStatusTitle">尚未开启</strong><span id="syncStatusDetail">当前记录仍安全保存在本机。首次开启时可用本机记录创建云端数据。</span></div>
+      <form class="sync-form" id="syncForm">
+        <div class="field"><label for="syncCode">同步码</label><input id="syncCode" type="text" maxlength="40" autocomplete="username" placeholder="例如：haimann-jiaxin" required /><small>只允许字母、数字、短横线和下划线；所有设备填写相同内容。同步信息会记在这台设备上。</small></div>
+        <div class="field"><label for="syncPassword">同步密码</label><input id="syncPassword" type="password" minlength="8" maxlength="100" autocomplete="current-password" placeholder="至少 8 位" required /><small>密码会保存在这台设备的浏览器中，仅用于本机加密和同步；不会以明文上传。</small></div>
+        <div class="sync-form-actions"><button class="primary" id="createCloudButton" type="button">用本机记录创建云端数据</button><button class="secondary" id="joinCloudButton" type="button">下载已有云端记录</button></div>
+        <div class="sync-form-actions" id="connectedSyncActions" hidden><button class="secondary" id="syncNowButton" type="button">立即同步</button><button class="secondary sync-danger" id="disconnectSyncButton" type="button">断开此设备</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'reading-counts-pearson-fun-1-v1';
+      const PREVIOUS_STORAGE_KEYS = [];
+      const BACKUP_APP_ID = 'pearson-fun-1-review';
+      const RESTORE_HASH_PREFIX = '#pearson-fun-1-restore=';
+      const ONLINE_APP_URL = 'https://ke.feixiangxingqiu.biz/fedebug/yidonghoudelujing/master/prototype/xiaobei-v3/pearson-fun-1.html';
+      const RESTORE_NOTICE_KEY = 'pearson-fun-1-review-restored';
+      const SYNC_SETTINGS_KEY = 'pearson-fun-1-review-sync-v1';
+      const SYNC_DRAFT_KEY = 'pearson-fun-1-review-sync-draft-v1';
+      const SYNC_CONFIG = {
+        supabaseUrl: 'https://dumlxuyajazqwfdxegof.supabase.co',
+        supabaseAnonKey: 'sb_publishable_2t__y1x7gBGE_aMRTFSEsg_yxUrAYl2'
+      };
+      const reviewOffsets = [0, 1, 3, 6, 14, 30, 60, 90, 120, 180];
+      const reviewGaps = [0, 1, 2, 3, 8, 15, 30, 45, 60, 90];
+      const MAX_DAILY_NEW_BOOKS = 1;
+      const MIN_DAILY_REVIEWS = 3;
+      const MAX_DAILY_REVIEWS = 4;
+      const DEFAULT_QUEUE = [
+        'A Garden', 'A Monster House', 'A Ride', 'A Home', 'The Jungle', 'The Farm', 'The Day', 'The Monster’s Clothes',
+        'My Clothes', 'My Family', 'My Alien', 'My Things', 'I Can', 'I Can Laugh', 'The Animals', 'I Can Swim',
+        'I Like Riding', 'I Like Hats', 'I Like Birds', 'I Like Elephants', 'I Am Jumping', 'Monkeys', 'Sailors', 'I Am Working',
+        'The Goats', 'The Family', 'I Am a Painter', 'I Am a Bee', 'Here Is a Bird', 'The Show', 'The Party', 'The Water Park'
+      ].map((title, index) => ({ id: `pearson-fun-1-${index}`, title }));
+
+      const state = loadState();
+      if (restoreFromUrl()) return;
+      const restoredNotice = sessionStorage.getItem(RESTORE_NOTICE_KEY);
+      let dragState = null;
+      const nextForm = document.querySelector('#nextForm');
+      const firstDate = document.querySelector('#firstDate');
+      const nextBookTitle = document.querySelector('#nextBookTitle');
+      const nextBookMeta = document.querySelector('#nextBookMeta');
+      const scheduleButton = document.querySelector('#scheduleButton');
+      const queueList = document.querySelector('#queueList');
+      const queueCount = document.querySelector('#queueCount');
+      const queueCountBadge = document.querySelector('#queueCountBadge');
+      const queueSearch = document.querySelector('#queueSearch');
+      const queueAddForm = document.querySelector('#queueAddForm');
+      const newQueueTitle = document.querySelector('#newQueueTitle');
+      const rows = document.querySelector('#bookRows');
+      const mobileSchedules = document.querySelector('#mobileSchedules');
+      const tableWrap = document.querySelector('#tableWrap');
+      const empty = document.querySelector('#emptyState');
+      const notice = document.querySelector('#notice');
+      const filters = document.querySelectorAll('.filter');
+      const dateFilterButton = document.querySelector('#dateFilterButton');
+      const exportButton = document.querySelector('#exportButton');
+      const importButton = document.querySelector('#importButton');
+      const importInput = document.querySelector('#importInput');
+      const refreshPlanButton = document.querySelector('#refreshPlanButton');
+      const textBackupButton = document.querySelector('#textBackupButton');
+      const syncButton = document.querySelector('#syncButton');
+      const syncButtonText = document.querySelector('#syncButtonText');
+      const storageStatus = document.querySelector('#storageStatus');
+      const syncModal = document.querySelector('#syncModal');
+      const syncForm = document.querySelector('#syncForm');
+      const syncCode = document.querySelector('#syncCode');
+      const syncPassword = document.querySelector('#syncPassword');
+      const syncStatusTitle = document.querySelector('#syncStatusTitle');
+      const syncStatusDetail = document.querySelector('#syncStatusDetail');
+      const createCloudButton = document.querySelector('#createCloudButton');
+      const joinCloudButton = document.querySelector('#joinCloudButton');
+      const connectedSyncActions = document.querySelector('#connectedSyncActions');
+      const syncNowButton = document.querySelector('#syncNowButton');
+      const disconnectSyncButton = document.querySelector('#disconnectSyncButton');
+      const backupModal = document.querySelector('#backupModal');
+      const backupText = document.querySelector('#backupText');
+      const restoreText = document.querySelector('#restoreText');
+      const copyBackupButton = document.querySelector('#copyBackupButton');
+      const restoreTextButton = document.querySelector('#restoreTextButton');
+      const migrateButton = document.querySelector('#migrateButton');
+      const migrationHint = document.querySelector('#migrationHint');
+      const checkInButton = document.querySelector('#checkInButton');
+      const tonightTasks = document.querySelector('#tonightTasks');
+      const tonightEmpty = document.querySelector('#tonightEmpty');
+      const tonightLoad = document.querySelector('#tonightLoad');
+      const scheduleDropZone = document.querySelector('#scheduleDropZone');
+      const editModal = document.querySelector('#editModal');
+      const editForm = document.querySelector('#editForm');
+      const editTitle = document.querySelector('#editTitle');
+      const editDate = document.querySelector('#editDate');
+      const editFirstCompleted = document.querySelector('#editFirstCompleted');
+      const reviewDateEditor = document.querySelector('#reviewDateEditor');
+      const calendarPicker = document.querySelector('#calendarPicker');
+      const calendarTitle = document.querySelector('#calendarTitle');
+      const calendarDays = document.querySelector('#calendarDays');
+      const calendarPrev = document.querySelector('#calendarPrev');
+      const calendarNext = document.querySelector('#calendarNext');
+      const calendarClose = document.querySelector('#calendarClose');
+      const calendarToday = document.querySelector('#calendarToday');
+      const calendarState = { input: null, month: null };
+      let selectedScheduleDate = '';
+      let suggestedFirstDate = '';
+      let syncSettings = loadSyncSettings();
+      let syncSaveTimer = null;
+      let syncBusy = false;
+      let syncApplyingRemote = false;
+      let syncInitialized = false;
+      let syncDirty = false;
+
+      function localISO(date = new Date()) {
+        const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+        return local.toISOString().slice(0, 10);
+      }
+      function parseISO(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        return new Date(y, m - 1, d, 12);
+      }
+      function addDays(iso, days) {
+        const date = parseISO(iso);
+        date.setDate(date.getDate() + days);
+        return localISO(date);
+      }
+      function formatDate(iso) {
+        const d = parseISO(iso);
+        return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+      }
+      function escapeHtml(text) {
+        const map = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;' };
+        return String(text).replace(/[&<>"']/g, char => map[char]);
+      }
+      function renderCalendar() {
+        const view = calendarState.month || parseISO(localISO());
+        const year = view.getFullYear();
+        const month = view.getMonth();
+        calendarTitle.textContent = `${year} 年 ${month + 1} 月`;
+        const firstOfMonth = new Date(year, month, 1, 12);
+        const daysBefore = (firstOfMonth.getDay() + 6) % 7;
+        const gridStart = new Date(year, month, 1 - daysBefore, 12);
+        const selected = calendarState.input?.value || '';
+        const today = localISO();
+        calendarDays.innerHTML = Array.from({ length: 42 }, (_, index) => {
+          const day = new Date(gridStart);
+          day.setDate(gridStart.getDate() + index);
+          const iso = localISO(day);
+          const classes = ['calendar-day'];
+          if (day.getMonth() !== month) classes.push('other-month');
+          if (index % 7 >= 5) classes.push('weekend');
+          if (iso === today) classes.push('today');
+          if (iso === selected) classes.push('selected');
+          return `<button class="${classes.join(' ')}" type="button" data-calendar-date="${iso}" aria-label="${formatDate(iso)}">${day.getDate()}</button>`;
+        }).join('');
+      }
+      function openCalendar(input) {
+        calendarState.input = input;
+        const selected = /^\d{4}-\d{2}-\d{2}$/.test(input.value) ? parseISO(input.value) : parseISO(localISO());
+        calendarState.month = new Date(selected.getFullYear(), selected.getMonth(), 1, 12);
+        renderCalendar();
+        calendarPicker.hidden = false;
+      }
+      function closeCalendar() {
+        calendarPicker.hidden = true;
+        calendarState.input = null;
+      }
+      function selectCalendarDate(iso) {
+        if (!calendarState.input) return;
+        const input = calendarState.input;
+        input.value = iso;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        closeCalendar();
+        if (input.matches('[data-schedule-date]')) updateScheduleDate(input, iso);
+        if (input.matches('[data-filter-date]')) {
+          selectedScheduleDate = iso;
+          state.filter = 'date';
+          dateFilterButton.textContent = formatDate(iso);
+          dateFilterButton.title = `正在查看 ${formatDate(iso)} 的相关绘本，点击可重新选择`;
+          renderSchedules();
+          const count = visibleBooks().length;
+          showNotice(`${formatDate(iso)} 共找到 ${count} 本相关绘本。`);
+        }
+      }
+      function shiftCalendarMonth(amount) {
+        const view = calendarState.month || parseISO(localISO());
+        calendarState.month = new Date(view.getFullYear(), view.getMonth() + amount, 1, 12);
+        renderCalendar();
+      }
+      function defaultReviewDates(first) { return reviewOffsets.map(offset => addDays(first, offset)); }
+      function nextFirstLearningDate() {
+        if (!state.books.length) return localISO();
+        const latest = state.books.reduce((furthest, book) => book.firstDate > furthest ? book.firstDate : furthest, state.books[0].firstDate);
+        return addDays(latest, 1);
+      }
+      function syncSuggestedFirstDate({ force = false } = {}) {
+        const nextDate = nextFirstLearningDate();
+        if (force || !firstDate.value || firstDate.value === suggestedFirstDate) firstDate.value = nextDate;
+        suggestedFirstDate = nextDate;
+      }
+      function hydrateBook(book, fallbackOrder = 0) {
+        book.id ||= `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        book.firstDate ||= localISO();
+        const savedReviewDates = Array.isArray(book.reviewDates) ? book.reviewDates.slice(0, reviewOffsets.length) : [];
+        const defaultDates = defaultReviewDates(book.firstDate);
+        book.reviewDates = savedReviewDates.length
+          ? savedReviewDates.concat(defaultDates.slice(savedReviewDates.length))
+          : defaultDates;
+        book.completedReviews ||= {};
+        book.manualReviewDates ||= {};
+        book.manualFirstDate ??= false;
+        book.firstCompleted ??= false;
+        book.sameDayReviewAllowed ||= {};
+        book.createdAt ||= Date.now() + fallbackOrder;
+        book.listOrder ??= fallbackOrder;
+        return book;
+      }
+      function normalizeSameDayReviewDates(books) {
+        books.forEach(book => {
+          const hydrated = hydrateBook(book);
+          const defaultDates = defaultReviewDates(hydrated.firstDate);
+          getReviewDates(hydrated).forEach((reviewDate, index) => {
+            if (reviewDate === hydrated.firstDate && !hydrated.sameDayReviewAllowed[index]) {
+              hydrated.reviewDates[index] = defaultDates[index];
+              delete hydrated.manualReviewDates[index];
+            }
+          });
+        });
+      }
+      function restoreCompletedReviewsFromCheckIns(books, checkIns) {
+        const completedDates = new Set(Object.entries(checkIns || {})
+          .filter(([, completed]) => Boolean(completed))
+          .map(([date]) => date));
+        books.forEach(book => {
+          const hydrated = hydrateBook(book);
+          const reviewDates = getReviewDates(hydrated);
+          reviewDates.forEach((reviewDate, index) => {
+            if (completedDates.has(reviewDate)) hydrated.completedReviews[index] = true;
+          });
+          const completedReadings = Math.max(0, Math.trunc(Number(hydrated.readCount || hydrated.times || hydrated.reads || 0)));
+          reviewDates.slice(0, completedReadings).forEach((reviewDate, index) => {
+            if (reviewDate <= localISO()) hydrated.completedReviews[index] = true;
+          });
+        });
+      }
+      function getReviewDates(book) { return hydrateBook(book).reviewDates; }
+      function isReviewDone(book, index) { return Boolean(hydrateBook(book).completedReviews[index]); }
+      function completedReadingCount(book) {
+        const hydrated = hydrateBook(book);
+        const completed = (hydrated.firstCompleted ? 1 : 0) + Object.values(hydrated.completedReviews || {}).filter(Boolean).length;
+        const legacy = Math.max(0, Math.trunc(Number(hydrated.readCount || hydrated.times || hydrated.reads || 0)));
+        return Math.max(completed, legacy);
+      }
+      function updateScheduleDate(input, iso) {
+        const book = state.books.find(item => item.id === input.dataset.bookId);
+        if (!book) return;
+        const today = localISO();
+        if (input.dataset.dateKind === 'first') {
+          if (book.firstDate === iso) return;
+          const previousDates = [...getReviewDates(book)];
+          const previousCompleted = { ...book.completedReviews };
+          book.firstDate = iso;
+          book.manualFirstDate = true;
+          book.reviewDates = defaultReviewDates(iso);
+          book.manualReviewDates = {};
+          book.sameDayReviewAllowed = {};
+          book.completedReviews = {};
+          Object.keys(previousCompleted).forEach(index => { delete state.checkIns[previousDates[Number(index)]]; });
+          rebalanceAll();
+          saveState();
+          render();
+          showNotice(`《${book.title}》的首次学习日期已更新，后续复习日期已整体重新计算。`);
+          return;
+        }
+        const index = Number(input.dataset.reviewIndex);
+        if (!Number.isInteger(index) || index < 0 || index >= reviewOffsets.length) return;
+        const previousDate = book.reviewDates[index];
+        const wasDone = isReviewDone(book, index);
+        book.reviewDates[index] = iso;
+        book.manualReviewDates[index] = iso;
+        if (iso < today) book.completedReviews[index] = true;
+        else delete book.completedReviews[index];
+        if (wasDone && previousDate !== iso) delete state.checkIns[previousDate];
+        rebalanceAll();
+        saveState();
+        render();
+        showNotice(iso < today
+          ? `《${book.title}》的复习日期已改为 ${formatDate(iso)}，过去日期已自动打卡。`
+          : `《${book.title}》的复习日期已更新，后续日期已整体重新计算。`);
+      }
+      function makeDefaultState() {
+        return { version: 3, books: [], queue: DEFAULT_QUEUE.map(item => ({ ...item })), checkIns: {}, deletedTitles: [], filter: 'all', editingId: null };
+      }
+      function loadState() {
+        const emptyState = makeDefaultState();
+        const possible = [STORAGE_KEY, ...PREVIOUS_STORAGE_KEYS];
+        for (const key of possible) {
+          try {
+            const saved = JSON.parse(localStorage.getItem(key));
+            if (!saved) continue;
+            const rawBooks = Array.isArray(saved) ? saved : saved.books;
+            if (!Array.isArray(rawBooks)) continue;
+            const books = rawBooks.map((book, index) => hydrateBook({ ...book }, index));
+            const checkIns = saved.checkIns || {};
+            restoreCompletedReviewsFromCheckIns(books, checkIns);
+            normalizeSameDayReviewDates(books);
+            const usedSourceIds = new Set(books.map(book => book.sourceId).filter(Boolean));
+            const usedTitles = new Set(books.map(book => book.title));
+            const deletedTitles = new Set(Array.isArray(saved.deletedTitles) ? saved.deletedTitles : []);
+            const initialQueue = Array.isArray(saved.queue)
+              ? saved.queue.filter(item => item && item.id && !usedSourceIds.has(item.id) && !deletedTitles.has(item.title))
+              : DEFAULT_QUEUE.filter(item => !usedSourceIds.has(item.id) && !usedTitles.has(item.title) && !deletedTitles.has(item.title));
+            const seenQueueIds = new Set();
+            const queue = initialQueue.filter(item => !seenQueueIds.has(item.id) && seenQueueIds.add(item.id));
+            DEFAULT_QUEUE.forEach(item => {
+              if (!usedSourceIds.has(item.id) && !usedTitles.has(item.title) && !deletedTitles.has(item.title) && !seenQueueIds.has(item.id)) queue.push({ ...item });
+            });
+            return { ...emptyState, ...saved, books, queue, checkIns, deletedTitles: [...deletedTitles], filter: 'all', editingId: null };
+          } catch { /* Try the next stored version. */ }
+        }
+        return emptyState;
+      }
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(serializableState()));
+        if (!syncApplyingRemote && syncInitialized) {
+          syncDirty = true;
+          scheduleCloudSave();
+        }
+      }
+      function serializableState() {
+        return { version: 3, books: state.books, queue: state.queue, checkIns: state.checkIns, deletedTitles: state.deletedTitles || [] };
+      }
+      function loadSyncSettings() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SYNC_SETTINGS_KEY));
+          return saved && saved.code && saved.salt && saved.verifier && saved.password ? saved : null;
+        } catch { return null; }
+      }
+      function loadSyncDraft() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SYNC_DRAFT_KEY));
+          return saved && (saved.code || saved.password) ? saved : { code: '', password: '' };
+        } catch { return { code: '', password: '' }; }
+      }
+      function saveSyncDraft() {
+        const code = normalizeSyncCode(syncCode.value);
+        const password = syncPassword.value;
+        if (code || password) localStorage.setItem(SYNC_DRAFT_KEY, JSON.stringify({ code, password }));
+      }
+      function saveSyncSettings(settings) {
+        syncSettings = settings;
+        if (settings) {
+          localStorage.setItem(SYNC_SETTINGS_KEY, JSON.stringify(settings));
+          localStorage.setItem(SYNC_DRAFT_KEY, JSON.stringify({ code: settings.code, password: settings.password || '' }));
+        } else localStorage.removeItem(SYNC_SETTINGS_KEY);
+        renderSyncStatus();
+      }
+      function cloudConfigured() {
+        return Boolean(SYNC_CONFIG.supabaseUrl && SYNC_CONFIG.supabaseAnonKey);
+      }
+      function normalizeSyncCode(value) {
+        return value.trim().toLocaleLowerCase();
+      }
+      function validSyncCode(value) {
+        return /^[a-z0-9_-]{4,40}$/.test(value);
+      }
+      function bytesToBase64(bytes) {
+        let binary = '';
+        bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+        return btoa(binary);
+      }
+      function base64ToBytes(value) {
+        return Uint8Array.from(atob(value), char => char.charCodeAt(0));
+      }
+      async function digestText(value) {
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+        return bytesToBase64(new Uint8Array(digest));
+      }
+      async function deriveSyncKey(password, saltBytes) {
+        const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: saltBytes, iterations: 210000, hash: 'SHA-256' }, material, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      }
+      async function encryptCloudState(saved, password, saltValue) {
+        const salt = saltValue ? base64ToBytes(saltValue) : crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveSyncKey(password, salt);
+        const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(saved)));
+        return { salt: bytesToBase64(salt), iv: bytesToBase64(iv), data: bytesToBase64(new Uint8Array(encrypted)) };
+      }
+      async function decryptCloudState(payload, password) {
+        const key = await deriveSyncKey(password, base64ToBytes(payload.salt));
+        const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: base64ToBytes(payload.iv) }, key, base64ToBytes(payload.data));
+        return extractBackupState(JSON.parse(new TextDecoder().decode(decrypted)));
+      }
+      async function cloudRequest(path, options = {}) {
+        if (!cloudConfigured()) throw new Error('云端服务尚未完成配置');
+        const response = await fetch(`${SYNC_CONFIG.supabaseUrl}/rest/v1/${path}`, {
+          ...options,
+          headers: {
+            apikey: SYNC_CONFIG.supabaseAnonKey,
+            Authorization: `Bearer ${SYNC_CONFIG.supabaseAnonKey}`,
+            'Content-Type': 'application/json',
+            ...(options.headers || {})
+          }
+        });
+        if (!response.ok) {
+          let message = `云端请求失败（${response.status}）`;
+          try { message = (await response.json()).message || message; } catch { /* Keep the status message. */ }
+          throw new Error(message);
+        }
+        if (response.status === 204) return null;
+        const text = await response.text();
+        return text ? JSON.parse(text) : null;
+      }
+      async function getCloudRecord(code, verifier) {
+        return cloudRequest('rpc/heinemann_sync_get', {
+          method: 'POST',
+          body: JSON.stringify({ p_sync_code: code, p_verifier: verifier })
+        });
+      }
+      async function createCloudRecord(code, password) {
+        const verifier = await digestText(`${code}:${password}`);
+        const payload = await encryptCloudState(serializableState(), password);
+        const created = await cloudRequest('rpc/heinemann_sync_create', {
+          method: 'POST',
+          body: JSON.stringify({ p_sync_code: code, p_verifier: verifier, p_payload: payload })
+        });
+        if (!created) throw new Error('这个同步码已经存在，请换一个同步码，或选择“下载已有云端记录”');
+        saveSyncSettings({ code, verifier, salt: payload.salt, password, updatedAt: new Date().toISOString() });
+      }
+      async function joinCloudRecord(code, password) {
+        const verifier = await digestText(`${code}:${password}`);
+        const record = await getCloudRecord(code, verifier);
+        if (!record) throw new Error('没有找到记录，请检查同步码和密码');
+        const payload = typeof record.payload === 'string' ? JSON.parse(record.payload) : record.payload;
+        let recovered;
+        try { recovered = await decryptCloudState(payload, password); }
+        catch { throw new Error('同步密码不正确，无法解密云端记录'); }
+        recovered.books = (recovered.books || []).map((book, index) => hydrateBook({ ...book }, index));
+        restoreCompletedReviewsFromCheckIns(recovered.books, recovered.checkIns || {});
+        normalizeSameDayReviewDates(recovered.books);
+        syncApplyingRemote = true;
+        Object.assign(state, recovered, { filter: 'all', editingId: null });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(recovered));
+        syncApplyingRemote = false;
+        saveSyncSettings({ code, verifier, salt: payload.salt, password, updatedAt: record.updated_at });
+        render();
+      }
+      async function uploadCloudState({ silent = false } = {}) {
+        if (!syncSettings) return;
+        if (syncBusy) {
+          if (syncDirty) scheduleCloudSave();
+          return;
+        }
+        syncBusy = true;
+        renderSyncStatus('saving');
+        try {
+          const record = await getCloudRecord(syncSettings.code, syncSettings.verifier);
+          if (!record) throw new Error('云端记录不存在');
+          const payload = await encryptCloudState(serializableState(), syncSettings.password, syncSettings.salt);
+          const updatedAt = new Date().toISOString();
+          const saved = await cloudRequest('rpc/heinemann_sync_update', {
+            method: 'POST', body: JSON.stringify({ p_sync_code: syncSettings.code, p_verifier: syncSettings.verifier, p_payload: payload })
+          });
+          if (!saved) throw new Error('同步码或密码校验失败，请重新连接');
+          syncSettings = { ...syncSettings, salt: payload.salt, updatedAt };
+          localStorage.setItem(SYNC_SETTINGS_KEY, JSON.stringify(syncSettings));
+          syncDirty = false;
+          renderSyncStatus('synced');
+          if (!silent) showNotice('云端同步完成。');
+        } catch (error) {
+          renderSyncStatus('error', error.message);
+          if (!silent) showNotice(`同步失败：${error.message}`);
+        } finally {
+          syncBusy = false;
+          if (syncDirty) scheduleCloudSave();
+        }
+      }
+      async function downloadCloudState({ silent = false } = {}) {
+        if (!syncSettings || syncBusy || syncDirty) return;
+        syncBusy = true;
+        renderSyncStatus('saving');
+        try {
+          const record = await getCloudRecord(syncSettings.code, syncSettings.verifier);
+          if (!record) throw new Error('云端记录不存在');
+          const payload = typeof record.payload === 'string' ? JSON.parse(record.payload) : record.payload;
+          const recovered = await decryptCloudState(payload, syncSettings.password);
+          recovered.books = (recovered.books || []).map((book, index) => hydrateBook({ ...book }, index));
+          restoreCompletedReviewsFromCheckIns(recovered.books, recovered.checkIns || {});
+          normalizeSameDayReviewDates(recovered.books);
+          syncApplyingRemote = true;
+          Object.assign(state, recovered, { filter: 'all', editingId: null });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(recovered));
+          syncApplyingRemote = false;
+          syncSettings = { ...syncSettings, salt: payload.salt, updatedAt: record.updated_at };
+          localStorage.setItem(SYNC_SETTINGS_KEY, JSON.stringify(syncSettings));
+          render();
+          renderSyncStatus('synced');
+          if (!silent) showNotice('已下载最新云端记录。');
+        } catch (error) {
+          renderSyncStatus('error', error.message);
+          if (!silent) showNotice(`下载失败：${error.message}`);
+        } finally { syncBusy = false; }
+      }
+      function scheduleCloudSave() {
+        if (!syncSettings || !cloudConfigured()) return;
+        window.clearTimeout(syncSaveTimer);
+        syncSaveTimer = window.setTimeout(() => uploadCloudState({ silent: true }), 900);
+      }
+      function renderSyncStatus(forceState, detail) {
+        const configured = cloudConfigured();
+        const connected = Boolean(syncSettings);
+        const status = forceState || (connected ? 'synced' : 'local');
+        syncButton.dataset.state = status;
+        syncButtonText.textContent = connected ? (status === 'saving' ? '同步中…' : status === 'error' ? '同步异常' : '已同步') : '云端同步';
+        connectedSyncActions.hidden = !connected;
+        if (connected) {
+          syncCode.value = syncSettings.code;
+          syncPassword.value = syncSettings.password || '';
+          syncStatusTitle.textContent = status === 'saving' ? '正在同步' : status === 'error' ? '同步遇到问题' : '已开启跨设备同步';
+          syncStatusDetail.textContent = detail || `同步码：${syncSettings.code}。本机修改会自动保存到云端。`;
+          storageStatus.textContent = `云端同步已开启（同步码：${syncSettings.code}）。`;
+        } else {
+          syncStatusTitle.textContent = configured ? '尚未开启' : '云端服务待配置';
+          syncStatusDetail.textContent = configured ? '当前记录仍安全保存在本机。首次开启时可用本机记录创建云端数据。' : '页面功能已准备好，填入 Supabase 地址和公开访问密钥后即可启用。';
+          storageStatus.textContent = '当前使用本地保存；开启云端同步后可跨设备使用。';
+        }
+        createCloudButton.disabled = !configured || syncBusy || connected;
+        joinCloudButton.disabled = !configured || syncBusy || connected;
+        syncNowButton.disabled = !configured || syncBusy;
+      }
+      function openSyncModal() {
+        renderSyncStatus();
+        const draft = loadSyncDraft();
+        if (!syncSettings) {
+          syncCode.value = draft.code || '';
+          syncPassword.value = draft.password || '';
+        }
+        syncModal.hidden = false;
+      }
+      function closeSyncModal() { syncModal.hidden = true; }
+      async function initializeCloudSync() {
+        if (syncSettings && cloudConfigured()) await downloadCloudState({ silent: true });
+        syncInitialized = true;
+      }
+      function createBackup() {
+        return {
+          app: BACKUP_APP_ID,
+          format: 1,
+          exportedAt: new Date().toISOString(),
+          state: { version: 3, books: state.books, queue: state.queue, checkIns: state.checkIns, deletedTitles: state.deletedTitles || [] }
+        };
+      }
+      function extractBackupState(payload) {
+        if (!payload || (payload.app && payload.app !== BACKUP_APP_ID)) throw new Error('不是这份复习表的备份文件');
+        const saved = payload.state || payload;
+        if (!saved || !Array.isArray(saved.books) || !Array.isArray(saved.queue) || (saved.checkIns && typeof saved.checkIns !== 'object')) {
+          throw new Error('备份内容不完整');
+        }
+        return { version: 3, books: saved.books, queue: saved.queue, checkIns: saved.checkIns || {}, deletedTitles: saved.deletedTitles || [] };
+      }
+      function restoreBackup(payload) {
+        const recovered = extractBackupState(payload);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(recovered));
+        sessionStorage.setItem(RESTORE_NOTICE_KEY, '1');
+        history.replaceState(null, '', location.pathname + location.search);
+        location.reload();
+      }
+      function openBackupModal() {
+        backupText.value = JSON.stringify(createBackup());
+        restoreText.value = '';
+        backupModal.hidden = false;
+      }
+      function closeBackupModal() {
+        backupModal.hidden = true;
+      }
+      async function copyBackupText() {
+        const value = backupText.value;
+        let copied = false;
+        if (navigator.clipboard?.writeText) {
+          try {
+            await navigator.clipboard.writeText(value);
+            copied = true;
+          } catch { /* Fall back to selection-based copying below. */ }
+        }
+        if (!copied) {
+          backupText.focus();
+          backupText.select();
+          backupText.setSelectionRange(0, value.length);
+          try { copied = document.execCommand('copy'); } catch { copied = false; }
+        }
+        showNotice(copied ? '完整记录已复制。请发给自己，再到另一台设备粘贴恢复。' : '浏览器未允许自动复制，请长按文本框并选择“全选、复制”。');
+      }
+      function encodeBackupForUrl(payload) {
+        const bytes = new TextEncoder().encode(JSON.stringify(payload));
+        let binary = '';
+        bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+        return btoa(binary);
+      }
+      function decodeBackupFromUrl(value) {
+        const binary = atob(value);
+        const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+      function restoreFromUrl() {
+        if (!location.hash.startsWith(RESTORE_HASH_PREFIX)) return false;
+        try {
+          restoreBackup(decodeBackupFromUrl(location.hash.slice(RESTORE_HASH_PREFIX.length)));
+          return true;
+        } catch {
+          history.replaceState(null, '', location.pathname + location.search);
+          return false;
+        }
+      }
+      function nextListOrder() {
+        return state.books.reduce((highest, book) => Math.max(highest, Number(book.listOrder) || 0), 0) + 1;
+      }
+      function reserveCount(usage, date) { usage[date] = (usage[date] || 0) + 1; }
+      function findAvailableDate(usage, requested, limit) {
+        let date = requested;
+        while ((usage[date] || 0) >= limit) date = addDays(date, 1);
+        return date;
+      }
+      function rebalanceAll({ rebalanceFirstDates = true } = {}) {
+        const today = localISO();
+        const newBookUsage = Object.create(null);
+        const reviewUsage = Object.create(null);
+        const changed = [];
+        const ordered = [...state.books].sort((a, b) => a.firstDate.localeCompare(b.firstDate) || (a.createdAt || 0) - (b.createdAt || 0));
+        ordered.forEach((book, order) => {
+          hydrateBook(book, order);
+          if (rebalanceFirstDates && !book.manualFirstDate && book.firstDate >= today) {
+            const placedStart = findAvailableDate(newBookUsage, book.firstDate, MAX_DAILY_NEW_BOOKS);
+            if (placedStart !== book.firstDate) changed.push(book.title);
+            book.firstDate = placedStart;
+            reserveCount(newBookUsage, placedStart);
+          }
+        });
+
+        // 按复习轮次排程，而不是按整本书排程。这样每一轮都能先处理
+        // 今天到期/已经逾期的任务，避免较早的书把后面“昨天新学、今天首复”的书
+        // 静默顺延到几天以后。上一轮调整后的日期会作为下一轮的计算锚点。
+        for (let index = 0; index < reviewGaps.length; index += 1) {
+          const candidates = ordered
+            .filter(book => !isReviewDone(book, index))
+            .map(book => {
+              const dates = getReviewDates(book);
+              let anchor = book.firstDate;
+              for (let previous = 0; previous < index; previous += 1) anchor = dates[previous];
+              const curveDate = addDays(anchor, reviewGaps[index]);
+              const manualDate = book.manualReviewDates[index];
+              const requested = manualDate || curveDate;
+              return { book, dates, index, requested, manualDate };
+            })
+            .sort((a, b) => {
+              const aUrgency = a.requested <= today ? 0 : 1;
+              const bUrgency = b.requested <= today ? 0 : 1;
+              return aUrgency - bUrgency
+                || a.requested.localeCompare(b.requested)
+                || a.index - b.index
+                || b.book.firstDate.localeCompare(a.book.firstDate)
+                || (a.book.createdAt || 0) - (b.book.createdAt || 0);
+            });
+
+          candidates.forEach(({ book, dates, requested, manualDate }) => {
+            const earliest = requested < today && !manualDate ? today : requested;
+            // 手动日期继续尊重用户选择；点击“刷新计划”会清除未来手动日期，
+            // 再按上面的优先级重新安排。
+            const placed = manualDate ? requested : findAvailableDate(reviewUsage, earliest, MAX_DAILY_REVIEWS);
+            if (placed !== dates[index]) changed.push(book.title);
+            dates[index] = placed;
+            reserveCount(reviewUsage, placed);
+          });
+        }
+        return [...new Set(changed)];
+      }
+      function refreshFutureReviewPlan() {
+        const today = localISO();
+        let refreshed = 0;
+        state.books.forEach((book, order) => {
+          hydrateBook(book, order);
+          for (let index = 0; index < reviewOffsets.length; index += 1) {
+            // 逾期但未完成的复习也必须恢复到记忆曲线中重新排程。
+            // 否则它会继续停留在过去日期，既不会进入“今晚任务”，也不会被刷新。
+            if (!isReviewDone(book, index)) {
+              if (book.manualReviewDates[index] || getReviewDates(book)[index] < today) refreshed += 1;
+              delete book.manualReviewDates[index];
+            }
+          }
+        });
+        const shifted = rebalanceAll({ rebalanceFirstDates: false });
+        saveState();
+        render();
+        const detail = refreshed || shifted.length
+          ? `已按记忆曲线刷新 ${refreshed || shifted.length} 项未来复习，并保持每天最多 ${MAX_DAILY_REVIEWS} 本复习。`
+          : `未来复习已符合记忆曲线；每天最多 ${MAX_DAILY_REVIEWS} 本复习。`;
+        showNotice(detail);
+      }
+      function dueTasks(date) {
+        return state.books.flatMap(book => {
+          const tasks = [];
+          if (book.firstDate === date && !book.firstCompleted) tasks.push({ book, type: '新书' });
+          getReviewDates(book).forEach((reviewDate, index) => {
+            if (reviewDate === date && reviewDate !== book.firstDate && !isReviewDone(book, index)) tasks.push({ book, type: '复习', index });
+          });
+          return tasks;
+        });
+      }
+      function recommendedReviewTasks(date) {
+        return state.books.flatMap(book => getReviewDates(book).map((reviewDate, index) => ({ book, type: '推荐', index, reviewDate })))
+          .filter(task => task.reviewDate > date && task.reviewDate !== task.book.firstDate && !isReviewDone(task.book, task.index))
+          .sort((a, b) => a.reviewDate.localeCompare(b.reviewDate) || a.index - b.index || a.book.firstDate.localeCompare(b.book.firstDate))
+          .slice(0, MAX_DAILY_REVIEWS);
+      }
+      function isTonight(book) { return dueTasks(localISO()).some(task => task.book.id === book.id); }
+      function includesScheduleDate(book, date) {
+        return Boolean(date) && [book.firstDate, ...getReviewDates(book)].includes(date);
+      }
+      function visibleBooks() {
+        if (state.filter === 'tonight') return state.books.filter(isTonight);
+        if (state.filter === 'date') return state.books.filter(book => includesScheduleDate(book, selectedScheduleDate));
+        return state.books;
+      }
+      function stableStickerIndex(seed, length) {
+        let hash = 2166136261;
+        for (const character of String(seed)) {
+          hash ^= character.charCodeAt(0);
+          hash = Math.imul(hash, 16777619);
+        }
+        return Math.abs(hash >>> 0) % length;
+      }
+      const animalStickerArt = [
+        () => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="14" r="7" fill="#9a693f"/><circle cx="34" cy="14" r="7" fill="#9a693f"/><circle cx="24" cy="25" r="17" fill="#bc8759"/><circle cx="24" cy="30" r="8" fill="#f1c89e"/><circle cx="18" cy="23" r="2" fill="#33251f"/><circle cx="30" cy="23" r="2" fill="#33251f"/><ellipse cx="24" cy="28" rx="3" ry="2.5" fill="#4b3025"/><path d="M20.5 32c2.3 2 4.7 2 7 0" stroke="#6f4633" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`,
+        () => `<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="17" cy="11" rx="6" ry="13" fill="#eadbd2" transform="rotate(-12 17 11)"/><ellipse cx="31" cy="11" rx="6" ry="13" fill="#eadbd2" transform="rotate(12 31 11)"/><ellipse cx="17" cy="10" rx="2.3" ry="8" fill="#f4a9aa" transform="rotate(-12 17 10)"/><ellipse cx="31" cy="10" rx="2.3" ry="8" fill="#f4a9aa" transform="rotate(12 31 10)"/><circle cx="24" cy="28" r="16" fill="#f6ede7"/><circle cx="18.5" cy="26" r="2" fill="#343030"/><circle cx="29.5" cy="26" r="2" fill="#343030"/><path d="M21 31q3 3 6 0" stroke="#a15f65" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="24" cy="29" r="2" fill="#e88e94"/></svg>`,
+        () => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 17 14 5l9 9M40 17 34 5l-9 9" fill="#dc713e" stroke="#ac4d2d" stroke-width="1.5"/><path d="m12 14 2-5 4 6m18-1-2-5-4 6" fill="#f6c4a1"/><path d="M8 22c2-10 10-15 16-15s14 5 16 15c0 13-8 20-16 20S8 35 8 22Z" fill="#e87b42"/><path d="M11 28c6-1 9 2 13 8 4-6 7-9 13-8-2 9-7 14-13 14S13 37 11 28Z" fill="#fff1de"/><circle cx="18" cy="24" r="2" fill="#3b2921"/><circle cx="30" cy="24" r="2" fill="#3b2921"/><path d="m21 30 3 2 3-2" stroke="#754232" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`,
+        () => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="14" r="8" fill="#303238"/><circle cx="35" cy="14" r="8" fill="#303238"/><circle cx="24" cy="26" r="17" fill="#f7f5ed"/><ellipse cx="18" cy="25" rx="5" ry="7" fill="#34363b" transform="rotate(18 18 25)"/><ellipse cx="30" cy="25" rx="5" ry="7" fill="#34363b" transform="rotate(-18 30 25)"/><circle cx="18.5" cy="24" r="1.8" fill="#fff"/><circle cx="29.5" cy="24" r="1.8" fill="#fff"/><ellipse cx="24" cy="31" rx="3" ry="2.5" fill="#33353a"/><path d="M20.5 35c2.3 2 4.7 2 7 0" stroke="#6a6260" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`,
+        () => `<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="25" rx="15" ry="19" fill="#344654"/><ellipse cx="24" cy="28" rx="10" ry="14" fill="#f5f1dc"/><circle cx="19.5" cy="22" r="2" fill="#2c3338"/><circle cx="28.5" cy="22" r="2" fill="#2c3338"/><path d="m20 27 4-3 4 3-4 2Z" fill="#e7a43c"/><path d="M19 33q5 4 10 0" stroke="#c9a96c" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M12 11q12-8 24 0" stroke="#6a8794" stroke-width="4" stroke-linecap="round"/></svg>`,
+        () => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 21 7 11l10 5M38 21l3-10-10 5" fill="#c7935d"/><path d="M9 24c0-11 7-17 15-17s15 6 15 17c0 12-6 19-15 19S9 36 9 24Z" fill="#d5a36d"/><circle cx="18" cy="24" r="2" fill="#362a23"/><circle cx="30" cy="24" r="2" fill="#362a23"/><ellipse cx="24" cy="29" rx="3" ry="2" fill="#5a4030"/><path d="M20 33q4 3 8 0" stroke="#754e35" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="17" cy="13" r="1.5" fill="#fff4d8"/><circle cx="23" cy="11" r="1.5" fill="#fff4d8"/><circle cx="30" cy="14" r="1.5" fill="#fff4d8"/></svg>`
+      ];
+      const characterStickerArt = [
+        () => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 28c-7-3-7-12 2-12 3-8 10-5 10 2m20 10c7-3 7-12-2-12-3-8-10-5-10 2" fill="#b8e4ed" stroke="#76b7c6" stroke-width="1.3"/><circle cx="24" cy="19" r="9" fill="#f2c39c"/><path d="M15 18c1-10 17-12 19 0-5-3-13-3-19 0Z" fill="#724631"/><circle cx="21" cy="19" r="1.3" fill="#392b27"/><circle cx="27" cy="19" r="1.3" fill="#392b27"/><path d="M21 23q3 2.5 6 0" stroke="#b46c6b" stroke-width="1.3" fill="none"/><path d="m24 27-10 15h20Z" fill="#e889b7"/><path d="m24 28 3 6-3 2-3-2Z" fill="#fff0a0"/></svg>`,
+        () => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 15q13-14 26 0l-4 4H15Z" fill="#e6a34a"/><path d="M15 14h18l-3-7H18Z" fill="#7dac6a"/><circle cx="24" cy="23" r="10" fill="#efbf94"/><path d="M15 21c2-9 16-12 19-1-5-2-13-2-19 1Z" fill="#5b3c2d"/><circle cx="20.5" cy="23" r="1.3" fill="#332823"/><circle cx="27.5" cy="23" r="1.3" fill="#332823"/><path d="M21 27q3 2 6 0" stroke="#a65f5f" stroke-width="1.3" fill="none"/><path d="M13 42c1-10 5-14 11-14s10 4 11 14" fill="#5f9f91"/><path d="m17 31 7 6 7-6" fill="#f2cd64"/></svg>`,
+        () => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m9 18 15-17 15 17-9-3H18Z" fill="#7461a8"/><path d="m24 4 3 6 6 1-5 4 2 6-6-3-6 3 2-6-5-4 6-1Z" fill="#ffd768" transform="scale(.35) translate(45 3)"/><circle cx="24" cy="23" r="9" fill="#efc29b"/><path d="M16 20c3-7 13-9 17 0" fill="#4b342c"/><circle cx="21" cy="23" r="1.2" fill="#302824"/><circle cx="27" cy="23" r="1.2" fill="#302824"/><path d="M21 27q3 2 6 0" stroke="#a86068" stroke-width="1.3" fill="none"/><path d="M12 43c2-11 6-15 12-15s10 4 12 15" fill="#8272bd"/><circle cx="24" cy="35" r="2" fill="#ffd768"/></svg>`,
+        () => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="20" r="15" fill="#d9edf0" stroke="#7fa8b0" stroke-width="2"/><circle cx="24" cy="20" r="10" fill="#efbf96"/><path d="M16 18c3-7 12-8 16 0" fill="#6d4935"/><circle cx="20.5" cy="21" r="1.3" fill="#2d2926"/><circle cx="27.5" cy="21" r="1.3" fill="#2d2926"/><path d="M21 25q3 2 6 0" stroke="#a85f66" stroke-width="1.3" fill="none"/><path d="M12 45v-9c0-7 5-11 12-11s12 4 12 11v9Z" fill="#edf3f2" stroke="#83aeb4" stroke-width="1.5"/><rect x="20" y="33" width="8" height="5" rx="2" fill="#74b4c2"/><circle cx="24" cy="35.5" r="1.2" fill="#f1ca52"/></svg>`,
+        () => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 17q16-15 32 0l-8 2H16Z" fill="#3a586e"/><path d="M13 15q11-9 22 0" stroke="#f0b94d" stroke-width="2"/><circle cx="24" cy="24" r="10" fill="#eebc91"/><path d="M15 22c2-8 16-9 19 0" fill="#5a3c2f"/><circle cx="20.5" cy="24" r="1.3" fill="#2e2825"/><path d="M28 24h4" stroke="#2e2825" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="24" r="3" fill="none" stroke="#2e2825" stroke-width="1.5"/><path d="M21 28q3 2 6 0" stroke="#a35d61" stroke-width="1.3" fill="none"/><path d="M12 44c1-10 6-14 12-14s11 4 12 14" fill="#527b91"/><path d="m18 31 6 5 6-5" fill="#efb64a"/></svg>`,
+        () => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m17 9 3-6 4 5 4-5 3 6" fill="#f4c84d" stroke="#c7962e" stroke-width="1"/><circle cx="24" cy="20" r="10" fill="#f1c19a"/><path d="M14 18c2-10 17-11 20 1-5-3-14-3-20-1Z" fill="#8b5d3f"/><circle cx="20.5" cy="21" r="1.3" fill="#352b27"/><circle cx="27.5" cy="21" r="1.3" fill="#352b27"/><path d="M21 25q3 2.3 6 0" stroke="#b66770" stroke-width="1.3" fill="none"/><path d="m24 28-13 16h26Z" fill="#8cb7df"/><path d="M17 37q7 5 14 0" stroke="#f4d7ed" stroke-width="3"/><circle cx="24" cy="32" r="2" fill="#f4c84d"/></svg>`
+      ];
+      function animalArtFor(book) {
+        return animalStickerArt[stableStickerIndex(`${book.sourceId || book.id}-new`, animalStickerArt.length)]();
+      }
+      function characterArtFor(book, index) {
+        return characterStickerArt[stableStickerIndex(`${book.sourceId || book.id}-review-${index}`, characterStickerArt.length)]();
+      }
+      function firstDateMarkup(book) {
+        const day = book.firstDate;
+        const label = `首次学习 ${formatDate(day)}，点击修改日期`;
+        const content = book.firstCompleted || day <= localISO()
+          ? `<span class="date-sticker-wrap"><span class="date-sticker first-sticker" aria-hidden="true"><span class="sticker-art">${animalArtFor(book)}</span></span><time class="sticker-date">${formatDate(day)}</time></span>`
+          : `<time class="start-date">${formatDate(day)}</time>`;
+        return `<button class="schedule-date-button" type="button" data-calendar-input data-schedule-date data-book-id="${book.id}" data-date-kind="first" value="${day}" aria-label="${label}" title="${label}">${content}</button>`;
+      }
+      function reviewDateMarkup(book, index) {
+        const day = getReviewDates(book)[index];
+        const today = localISO();
+        const done = isReviewDone(book, index);
+        if (done) {
+          const label = `${formatDate(day)} 已复习，点击修改日期`;
+          return `<button class="schedule-date-button" type="button" data-calendar-input data-schedule-date data-book-id="${book.id}" data-date-kind="review" data-review-index="${index}" value="${day}" aria-label="${label}" title="${label}"><span class="date-sticker-wrap"><span class="date-sticker complete-sticker" aria-hidden="true"><span class="sticker-art">${characterArtFor(book, index)}</span><span class="mini-check-badge">✓</span></span><time class="sticker-date">${formatDate(day)}</time></span></button>`;
+        }
+        const sameDayReview = day === book.firstDate;
+        const stateClass = sameDayReview ? 'same-day-review' : day === today ? 'today' : day < today ? 'past' : '';
+        const label = sameDayReview
+          ? `${formatDate(day)} 与首次学习同日，不计入今晚复习任务，点击修改日期`
+          : `${formatDate(day)} 尚未复习，点击修改日期`;
+        return `<button class="schedule-date-button review-date ${stateClass}" type="button" data-calendar-input data-schedule-date data-book-id="${book.id}" data-date-kind="review" data-review-index="${index}" value="${day}" aria-label="${label}" title="${label}">${formatDate(day)}</button>`;
+      }
+      function actionMarkup(book) {
+        const safe = escapeHtml(book.title);
+        return `<button class="edit" type="button" data-edit="${book.id}" aria-label="编辑《${safe}》">编辑</button><button class="delete" type="button" data-delete="${book.id}" aria-label="删除《${safe}》">删除</button>`;
+      }
+      function showNotice(message) {
+        notice.textContent = message;
+        window.clearTimeout(showNotice.timer);
+        showNotice.timer = window.setTimeout(() => { notice.textContent = ''; }, 4200);
+      }
+      function renderQueue() {
+        const next = state.queue[0];
+        const query = queueSearch.value.trim().toLocaleLowerCase();
+        const searching = Boolean(query);
+        const visibleItems = state.queue
+          .map((item, sourceIndex) => ({ ...item, sourceIndex }))
+          .filter(item => !searching || item.title.toLocaleLowerCase().includes(query));
+        nextBookTitle.textContent = next ? next.title : '书单已经全部安排好了';
+        nextBookMeta.textContent = next ? `书单第 1 本 · 还剩 ${state.queue.length} 本待学习` : '今晚不用安排新书，轻松复习就好';
+        scheduleButton.disabled = !next;
+        queueCount.textContent = state.queue.length;
+        queueCountBadge.textContent = searching ? `找到 ${visibleItems.length} 本 · 共 ${state.queue.length} 本` : `${state.queue.length} 本待学习`;
+        if (!visibleItems.length) {
+          queueList.innerHTML = `<li class="queue-no-result">没有找到“${escapeHtml(queueSearch.value.trim())}”。<br>可以在上方手动新增。</li>`;
+          return;
+        }
+        queueList.innerHTML = visibleItems.map(item => {
+          const index = item.sourceIndex;
+          const locked = searching;
+          return `
+            <li class="queue-item" data-queue-id="${item.id}">
+              <button class="drag-handle" type="button" draggable="${locked ? 'false' : 'true'}" aria-label="拖动《${escapeHtml(item.title)}》调整顺序" title="${locked ? '清空搜索后可调整顺序' : '拖动调整顺序'}" ${locked ? 'disabled' : ''}>⠿</button>
+              <span class="queue-index">${String(index + 1).padStart(2, '0')}</span>
+              <span class="queue-title">${escapeHtml(item.title)}</span>
+              <span class="queue-actions">
+                <button class="queue-pin" type="button" data-queue-pin="${item.id}" aria-label="将《${escapeHtml(item.title)}》置顶" title="${index === 0 ? '已经是待学习书单第一本' : '移到待学习书单第一位'}" ${index === 0 ? 'disabled' : ''}>⤒</button>
+                <button class="queue-bottom" type="button" data-queue-bottom="${item.id}" aria-label="将《${escapeHtml(item.title)}》置底" title="${index === state.queue.length - 1 ? '已经是待学习书单最后一本' : '移到待学习书单最后一位'}" ${index === state.queue.length - 1 ? 'disabled' : ''}>⤓</button>
+                <button class="move" type="button" data-move="up" data-queue-id="${item.id}" aria-label="将《${escapeHtml(item.title)}》上移" ${locked || index === 0 ? 'disabled' : ''}>↑</button>
+                <button class="move" type="button" data-move="down" data-queue-id="${item.id}" aria-label="将《${escapeHtml(item.title)}》下移" ${locked || index === state.queue.length - 1 ? 'disabled' : ''}>↓</button>
+                <button class="queue-delete" type="button" data-queue-delete="${item.id}" aria-label="从待学习书单删除《${escapeHtml(item.title)}》" title="删除">×</button>
+              </span>
+            </li>`;
+        }).join('');
+      }
+
+      function renderTonight() {
+        const today = localISO();
+        const tasks = dueTasks(today);
+        const recommendations = tasks.length || state.checkIns[today] ? [] : recommendedReviewTasks(today);
+        const displayedTasks = [...tasks, ...recommendations];
+        document.querySelector('#tonightDate').textContent = `今晚 · ${formatDate(today)}`;
+        const newCount = tasks.filter(task => task.type === '新书').length;
+        const reviewCount = tasks.filter(task => task.type === '复习').length;
+        tonightLoad.textContent = tasks.length
+          ? `今晚：新学 ${newCount} / ${MAX_DAILY_NEW_BOOKS} 本 · 复习 ${reviewCount} / ${MAX_DAILY_REVIEWS} 本`
+          : recommendations.length
+            ? '今日没有到期复习，以下为可选推荐；不会改变原定复习日期'
+            : `每天 1 本新书；复习最多 ${MAX_DAILY_REVIEWS} 本`;
+        tonightTasks.innerHTML = displayedTasks.map(task => `<span class="task-chip ${task.type === '新书' ? 'new' : ''} ${task.type === '推荐' ? 'recommended' : ''}"><small>${task.type}</small>${escapeHtml(task.book.title)}</span>`).join('');
+        tonightEmpty.hidden = displayedTasks.length !== 0;
+        tonightEmpty.textContent = displayedTasks.length ? '' : (state.checkIns[today] ? '今晚已完成，明晚再见。' : '今晚还没有安排。可以先从“安排下一本”开始。');
+        const done = Boolean(state.checkIns[today]);
+        checkInButton.disabled = !done && tasks.length === 0;
+        checkInButton.classList.toggle('done', done);
+        checkInButton.setAttribute('aria-pressed', String(done));
+        checkInButton.setAttribute('aria-label', done ? '取消今晚打卡' : '完成今晚任务并打卡');
+        checkInButton.innerHTML = done ? '<span class="sticker-center-check"><b>✓</b><small>点按取消</small></span>' : '<span>完成后<br>贴贴纸</span>';
+        checkInButton.title = done ? '点击取消今晚打卡' : '完成今晚全部阅读后点击打卡';
+      }
+      function renderSchedules() {
+        const scheduleComparator = (a, b) => a.firstDate.localeCompare(b.firstDate) || (a.listOrder || 0) - (b.listOrder || 0);
+        const allScheduled = [...state.books].sort(scheduleComparator);
+        const sequenceMap = new Map(allScheduled.map((book, index) => [book.id, index + 1]));
+        const list = [...visibleBooks()].sort(scheduleComparator);
+        rows.innerHTML = list.map(book => {
+          const sequence = String(sequenceMap.get(book.id) || 0).padStart(2, '0');
+          const dates = getReviewDates(book).map((_, index) => `<td>${reviewDateMarkup(book, index)}</td>`).join('');
+          return `<tr><td><span class="schedule-index">${sequence}</span></td><td><div class="book-name">${escapeHtml(book.title)}<span class="book-read-count">已读 ${completedReadingCount(book)} 遍</span></div></td><td>${firstDateMarkup(book)}</td>${dates}<td><div class="row-actions">${actionMarkup(book)}</div></td></tr>`;
+        }).join('');
+        mobileSchedules.innerHTML = list.map(book => `
+          <article class="mobile-card">
+            <div class="mobile-card-head"><div class="mobile-title-group">${firstDateMarkup(book)}<div><span class="schedule-index">${String(sequenceMap.get(book.id) || 0).padStart(2, '0')}</span><div class="mobile-book-title"><h3>${escapeHtml(book.title)}</h3><span class="book-read-count">已读 ${completedReadingCount(book)} 遍</span></div></div></div><div class="mobile-card-actions">${actionMarkup(book)}</div></div>
+            <div class="mobile-divider"></div><div class="mobile-review-label">之后的复习日期</div><div class="mobile-dates">${getReviewDates(book).map((_, index) => reviewDateMarkup(book, index)).join('')}</div>
+          </article>
+        `).join('');
+        const hasBooks = list.length !== 0;
+        tableWrap.hidden = !hasBooks;
+        mobileSchedules.hidden = !hasBooks;
+        empty.hidden = hasBooks;
+        if (!hasBooks && state.filter === 'date' && selectedScheduleDate) {
+          empty.innerHTML = `<span>◷</span><strong>${formatDate(selectedScheduleDate)} 没有相关绘本</strong><p>可以点击上方日期按钮，重新选择其他日期。</p>`;
+        } else if (!hasBooks) {
+          empty.innerHTML = '<span>▱</span><strong>从书单里的第一本开始</strong><p>填写首次学习日期，后面的具体复习日会自动排好。</p>';
+        }
+        document.querySelector('#bookCount').textContent = state.books.length;
+        document.querySelector('#tonightCount').textContent = dueTasks(localISO()).length;
+        filters.forEach(button => button.classList.toggle('active', button.dataset.filter === state.filter));
+      }
+      function render() { renderQueue(); renderTonight(); renderSchedules(); syncSuggestedFirstDate(); }
+      function moveQueue(id, direction) {
+        const index = state.queue.findIndex(item => item.id === id);
+        const destination = direction === 'up' ? index - 1 : index + 1;
+        if (index < 0 || destination < 0 || destination >= state.queue.length) return;
+        [state.queue[index], state.queue[destination]] = [state.queue[destination], state.queue[index]];
+        saveState();
+        renderQueue();
+      }
+      function pinQueue(id) {
+        const index = state.queue.findIndex(item => item.id === id);
+        if (index <= 0) return;
+        const [item] = state.queue.splice(index, 1);
+        state.queue.unshift(item);
+        saveState();
+        renderQueue();
+        showNotice(`《${item.title}》已置顶，下一本将优先安排它。`);
+      }
+      function bottomQueue(id) {
+        const index = state.queue.findIndex(item => item.id === id);
+        if (index < 0 || index === state.queue.length - 1) return;
+        const [item] = state.queue.splice(index, 1);
+        state.queue.push(item);
+        saveState();
+        renderQueue();
+        showNotice(`《${item.title}》已置底，其他绘本会优先安排。`);
+      }
+      function deleteQueuedBook(id) {
+        const book = state.queue.find(item => item.id === id);
+        if (!book || !window.confirm(`确定从待学习书单删除《${book.title}》吗？`)) return;
+        state.queue = state.queue.filter(item => item.id !== id);
+        state.deletedTitles = [...new Set([...(state.deletedTitles || []), book.title])];
+        saveState();
+        renderQueue();
+        showNotice(`《${book.title}》已从待学习书单删除。`);
+      }
+      function syncQueueFromDom() {
+        const ids = [...queueList.querySelectorAll('.queue-item[data-queue-id]')].map(item => item.dataset.queueId);
+        state.queue = ids.map(id => state.queue.find(item => item.id === id)).filter(Boolean);
+        saveState();
+        renderQueue();
+      }
+      function reviewEditorMarkup(book) {
+        reviewDateEditor.innerHTML = getReviewDates(book).map((date, index) => `
+          <div class="review-edit-item">
+            <span class="review-edit-label">复习日期</span>
+            <input type="text" data-calendar-input readonly data-review-date="${index}" value="${date}" aria-label="复习日期" />
+            <label class="review-complete"><input type="checkbox" data-review-complete="${index}" ${isReviewDone(book, index) ? 'checked' : ''} />已复习</label>
+          </div>
+        `).join('');
+      }
+      function openEdit(id) {
+        const book = state.books.find(item => item.id === id);
+        if (!book) return;
+        state.editingId = id;
+        editTitle.value = book.title;
+        editDate.value = book.firstDate;
+        editFirstCompleted.checked = Boolean(book.firstCompleted);
+        reviewEditorMarkup(book);
+        editModal.hidden = false;
+        window.setTimeout(() => editTitle.focus(), 0);
+      }
+      function closeEdit() { editModal.hidden = true; state.editingId = null; }
+      function moveQueuedBookToSchedule(id, { openEditor = false } = {}) {
+        const queueIndex = state.queue.findIndex(item => item.id === id);
+        if (queueIndex < 0) return;
+        const source = state.queue.splice(queueIndex, 1)[0];
+        const suggestedDate = nextFirstLearningDate();
+        const book = hydrateBook({ id: `${Date.now()}-${Math.random().toString(16).slice(2)}`, title: source.title, sourceTitle: source.title, firstDate: suggestedDate, sourceId: source.id, createdAt: Date.now(), listOrder: nextListOrder(), reviewDates: defaultReviewDates(suggestedDate), completedReviews: {}, manualReviewDates: {} }, nextListOrder());
+        state.books.push(book);
+        const shifted = rebalanceAll();
+        saveState();
+        render();
+        if (openEditor) {
+          openEdit(book.id);
+          showNotice(`《${book.title}》已放到已安排日程最后，首次学习默认安排在 ${formatDate(book.firstDate)}。`);
+        } else {
+          showNotice(`《${book.title}》已安排在 ${formatDate(book.firstDate)}。`);
+        }
+        return shifted;
+      }
+      function deleteBook(id) {
+        const book = state.books.find(item => item.id === id);
+        if (!book || !window.confirm(`确定取消《${book.title}》的学习安排吗？`)) return;
+        state.books = state.books.filter(item => item.id !== id);
+        if (book.sourceId && !state.queue.some(item => item.id === book.sourceId)) {
+          const original = DEFAULT_QUEUE.find(item => item.id === book.sourceId) || { id: book.sourceId, title: book.sourceTitle || book.title };
+          state.queue.unshift({ ...original });
+        }
+        rebalanceAll();
+        saveState();
+        render();
+        showNotice(`《${book.title}》已移回待学习书单，其余日期已整体重新计算。`);
+      }
+
+      nextForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const next = state.queue[0];
+        if (!next || !firstDate.value) return;
+        const requestedDate = firstDate.value;
+        const source = state.queue.shift();
+        const book = hydrateBook({ id: `${Date.now()}-${Math.random().toString(16).slice(2)}`, title: source.title, sourceTitle: source.title, firstDate: requestedDate, manualFirstDate: true, sourceId: source.id, createdAt: Date.now(), listOrder: nextListOrder(), reviewDates: defaultReviewDates(requestedDate), completedReviews: {}, manualReviewDates: {} }, nextListOrder());
+        state.books.push(book);
+        rebalanceAll();
+        saveState();
+        render();
+        syncSuggestedFirstDate({ force: true });
+        showNotice(`《${book.title}》已按你选择的 ${formatDate(requestedDate)} 安排。`);
+      });
+      checkInButton.addEventListener('click', () => {
+        const today = localISO();
+        const done = Boolean(state.checkIns[today]);
+        const tasks = done
+          ? state.books.flatMap(book => getReviewDates(book).flatMap((date, index) => date === today && isReviewDone(book, index) ? [{ book, type: '复习', index }] : []))
+          : dueTasks(today);
+        if (!tasks.length && !done) return;
+        state.checkIns[today] = !done;
+        tasks.filter(task => task.type === '复习').forEach(task => {
+          if (done) delete task.book.completedReviews[task.index];
+          else task.book.completedReviews[task.index] = true;
+        });
+        saveState();
+        render();
+        showNotice(!done ? '今晚完成，圆形贴纸已贴上；对应复习日期也已标记。' : '已撤销今晚打卡。');
+      });
+      document.addEventListener('click', event => {
+        const input = event.target.closest('[data-calendar-input]');
+        if (input) { openCalendar(input); return; }
+        const dateButton = event.target.closest('[data-calendar-date]');
+        if (dateButton && !calendarPicker.hidden) selectCalendarDate(dateButton.dataset.calendarDate);
+      });
+      calendarPrev.addEventListener('click', () => shiftCalendarMonth(-1));
+      calendarNext.addEventListener('click', () => shiftCalendarMonth(1));
+      calendarClose.addEventListener('click', closeCalendar);
+      calendarToday.addEventListener('click', () => selectCalendarDate(localISO()));
+      calendarPicker.addEventListener('click', event => { if (event.target === calendarPicker) closeCalendar(); });
+      queueSearch.addEventListener('input', renderQueue);
+      queueAddForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const title = newQueueTitle.value.trim();
+        if (!title) return;
+        const normalized = title.toLocaleLowerCase();
+        const duplicate = state.queue.some(item => item.title.toLocaleLowerCase() === normalized) || state.books.some(book => book.title.toLocaleLowerCase() === normalized);
+        if (duplicate) {
+          showNotice(`《${title}》已经在书单或已安排日程中。`);
+          newQueueTitle.focus();
+          return;
+        }
+        state.queue.unshift({ id: `custom-${Date.now()}-${Math.random().toString(16).slice(2)}`, title });
+        saveState();
+        newQueueTitle.value = '';
+        queueSearch.value = '';
+        renderQueue();
+        showNotice(`《${title}》已新增到待学习书单最上方。`);
+      });
+      queueList.addEventListener('click', event => {
+        const deleteButton = event.target.closest('[data-queue-delete]');
+        if (deleteButton) {
+          deleteQueuedBook(deleteButton.dataset.queueDelete);
+          return;
+        }
+        const pinButton = event.target.closest('[data-queue-pin]');
+        if (pinButton) {
+          pinQueue(pinButton.dataset.queuePin);
+          return;
+        }
+        const bottomButton = event.target.closest('[data-queue-bottom]');
+        if (bottomButton) {
+          bottomQueue(bottomButton.dataset.queueBottom);
+          return;
+        }
+        const moveButton = event.target.closest('[data-move]');
+        if (moveButton) moveQueue(moveButton.dataset.queueId, moveButton.dataset.move);
+      });
+      queueList.addEventListener('pointerdown', event => {
+        if (queueSearch.value.trim() || event.pointerType !== 'touch') return;
+        const handle = event.target.closest('.drag-handle');
+        if (!handle) return;
+        const item = handle.closest('.queue-item');
+        if (!item) return;
+        dragState = { id: item.dataset.queueId, item, handle, pointerId: event.pointerId, startY: event.clientY, active: false, native: false };
+        handle.setPointerCapture(event.pointerId);
+      });
+      queueList.addEventListener('pointermove', event => {
+        if (!dragState || dragState.native || event.pointerId !== dragState.pointerId) return;
+        if (!dragState.active && Math.abs(event.clientY - dragState.startY) > 5) {
+          dragState.active = true;
+          dragState.item.classList.add('dragging');
+        }
+        if (!dragState.active) return;
+        event.preventDefault();
+        const element = document.elementFromPoint(event.clientX, event.clientY);
+        const overDropZone = element?.closest('#scheduleDropZone');
+        scheduleDropZone.classList.toggle('is-over', Boolean(overDropZone));
+        if (overDropZone) return;
+        const target = element?.closest('.queue-item');
+        if (!target || target === dragState.item || !queueList.contains(target)) return;
+        const rect = target.getBoundingClientRect();
+        queueList.insertBefore(dragState.item, event.clientY < rect.top + rect.height / 2 ? target : target.nextSibling);
+      });
+      function endTouchDrag(event) {
+        if (!dragState || dragState.native || (event && event.pointerId !== dragState.pointerId)) return;
+        const finished = dragState;
+        dragState = null;
+        finished.item.classList.remove('dragging');
+        const target = event ? document.elementFromPoint(event.clientX, event.clientY)?.closest('#scheduleDropZone') : null;
+        scheduleDropZone.classList.remove('is-over');
+        if (!finished.active) return;
+        if (target) moveQueuedBookToSchedule(finished.id, { openEditor: true });
+        else { syncQueueFromDom(); showNotice('书单顺序已更新。'); }
+      }
+      queueList.addEventListener('pointerup', endTouchDrag);
+      queueList.addEventListener('pointercancel', endTouchDrag);
+      queueList.addEventListener('dragstart', event => {
+        if (queueSearch.value.trim()) { event.preventDefault(); return; }
+        const handle = event.target.closest('.drag-handle');
+        const item = handle?.closest('.queue-item');
+        if (!item) return;
+        dragState = { id: item.dataset.queueId, item, active: true, native: true, dropped: false };
+        item.classList.add('dragging');
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', dragState.id);
+      });
+      queueList.addEventListener('dragover', event => {
+        if (!dragState?.native) return;
+        const target = event.target.closest('.queue-item');
+        if (!target || target === dragState.item || !queueList.contains(target)) return;
+        event.preventDefault();
+        const rect = target.getBoundingClientRect();
+        queueList.insertBefore(dragState.item, event.clientY < rect.top + rect.height / 2 ? target : target.nextSibling);
+      });
+      queueList.addEventListener('drop', event => {
+        if (!dragState?.native) return;
+        event.preventDefault();
+        dragState.item.classList.remove('dragging');
+        dragState = null;
+        syncQueueFromDom();
+        showNotice('书单顺序已更新。');
+      });
+      scheduleDropZone.addEventListener('dragover', event => {
+        if (!dragState?.native) return;
+        event.preventDefault();
+        scheduleDropZone.classList.add('is-over');
+      });
+      scheduleDropZone.addEventListener('dragleave', event => {
+        if (!scheduleDropZone.contains(event.relatedTarget)) scheduleDropZone.classList.remove('is-over');
+      });
+      scheduleDropZone.addEventListener('drop', event => {
+        if (!dragState?.native) return;
+        event.preventDefault();
+        const id = dragState.id;
+        dragState.item.classList.remove('dragging');
+        dragState = null;
+        scheduleDropZone.classList.remove('is-over');
+        moveQueuedBookToSchedule(id, { openEditor: true });
+      });
+      queueList.addEventListener('dragend', () => {
+        if (!dragState?.native) return;
+        dragState.item.classList.remove('dragging');
+        dragState = null;
+        scheduleDropZone.classList.remove('is-over');
+        syncQueueFromDom();
+        showNotice('书单顺序已更新。');
+      });
+      document.querySelector('.section-card[aria-labelledby="scheduleHeading"]').addEventListener('click', event => {
+        const editButton = event.target.closest('[data-edit]');
+        const deleteButton = event.target.closest('[data-delete]');
+        if (editButton) { openEdit(editButton.dataset.edit); return; }
+        if (deleteButton) deleteBook(deleteButton.dataset.delete);
+      });
+      editForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const book = state.books.find(item => item.id === state.editingId);
+        const title = editTitle.value.trim();
+        const newFirstDate = editDate.value;
+        const firstCompleted = editFirstCompleted.checked;
+        if (!book || !title || !newFirstDate) return;
+        const previousFirstDate = book.firstDate;
+        const previousDates = [...getReviewDates(book)];
+        const previousCompleted = { ...book.completedReviews };
+        const inputDates = [...reviewDateEditor.querySelectorAll('[data-review-date]')].map(input => input.value);
+        const completed = {};
+        reviewDateEditor.querySelectorAll('[data-review-complete]').forEach(input => { if (input.checked) completed[input.dataset.reviewComplete] = true; });
+        book.title = title;
+        book.firstCompleted = firstCompleted;
+        if (previousFirstDate !== newFirstDate) {
+          book.firstDate = newFirstDate;
+          book.manualFirstDate = true;
+          const recalculatedReviewDates = defaultReviewDates(newFirstDate);
+          book.manualReviewDates = {};
+          book.sameDayReviewAllowed = {};
+          book.completedReviews = {};
+          inputDates.forEach((date, index) => {
+            if (date === newFirstDate && date !== previousDates[index]) {
+              recalculatedReviewDates[index] = newFirstDate;
+              book.manualReviewDates[index] = newFirstDate;
+              book.sameDayReviewAllowed[index] = true;
+              if (completed[index]) book.completedReviews[index] = true;
+            }
+          });
+          book.reviewDates = recalculatedReviewDates;
+          Object.keys(previousCompleted).forEach(index => { delete state.checkIns[previousDates[Number(index)]]; });
+        } else {
+          const changedIndices = inputDates.map((date, index) => date !== previousDates[index] ? index : -1).filter(index => index >= 0);
+          if (changedIndices.length) {
+            const firstChangedIndex = Math.min(...changedIndices);
+            Object.keys(book.manualReviewDates).forEach(key => { if (Number(key) >= firstChangedIndex) delete book.manualReviewDates[key]; });
+            changedIndices.forEach(index => {
+              book.manualReviewDates[index] = inputDates[index];
+              book.reviewDates[index] = inputDates[index];
+              if (inputDates[index] === newFirstDate) book.sameDayReviewAllowed[index] = true;
+              else delete book.sameDayReviewAllowed[index];
+            });
+          }
+          book.completedReviews = completed;
+          Object.keys(previousCompleted).forEach(index => {
+            if (!completed[index]) delete state.checkIns[previousDates[Number(index)]];
+          });
+        }
+        rebalanceAll();
+        saveState();
+        closeEdit();
+        render();
+        showNotice(`《${title}》已更新，所有未完成日期已整体重新计算。`);
+      });
+      document.querySelectorAll('[data-close-edit]').forEach(button => button.addEventListener('click', closeEdit));
+      editModal.addEventListener('click', event => { if (event.target === editModal) closeEdit(); });
+      document.addEventListener('keydown', event => {
+        if (event.target.matches?.('[data-calendar-input]') && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          openCalendar(event.target);
+          return;
+        }
+        if (event.key !== 'Escape') return;
+        if (!calendarPicker.hidden) closeCalendar();
+        else if (!editModal.hidden) closeEdit();
+        else if (!backupModal.hidden) closeBackupModal();
+        else if (!syncModal.hidden) closeSyncModal();
+      });
+      filters.forEach(button => button.addEventListener('click', () => {
+        if (button.dataset.filter === 'date') return;
+        state.filter = button.dataset.filter;
+        renderSchedules();
+      }));
+      refreshPlanButton.addEventListener('click', () => {
+        const today = localISO();
+        const adjustableCount = state.books.reduce((total, book) => total + getReviewDates(book).filter((date, index) => !isReviewDone(book, index)).length, 0);
+        if (!adjustableCount) {
+          showNotice('没有需要刷新的未来复习；已完成记录会保持不变。');
+          return;
+        }
+        if (confirm(`将按“首次学习当天、之后 1、3、6、14、30、60、90、120、180 天”的记忆曲线重新安排 ${adjustableCount} 项未来阅读，并确保每天最多 ${MAX_DAILY_REVIEWS} 本复习。已完成记录不会改变，确定刷新吗？`)) refreshFutureReviewPlan();
+      });
+      exportButton.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(createBackup(), null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `培生词汇妙趣屋带读复习表完整备份-${localISO()}.json`;
+        link.click();
+        URL.revokeObjectURL(url);
+        showNotice('完整备份已准备好，可在外链中点击 ⇧ 恢复。');
+      });
+      importButton.addEventListener('click', () => importInput.click());
+      importInput.addEventListener('change', async () => {
+        const file = importInput.files?.[0];
+        importInput.value = '';
+        if (!file) return;
+        try {
+          const payload = JSON.parse(await file.text());
+          extractBackupState(payload);
+          if (confirm('恢复备份会替换当前浏览器中的日程和书单，确定继续吗？')) restoreBackup(payload);
+        } catch (error) {
+          showNotice(`无法恢复：${error.message || '请选择这份复习表导出的完整备份文件。'}`);
+        }
+      });
+      textBackupButton.addEventListener('click', openBackupModal);
+      copyBackupButton.addEventListener('click', copyBackupText);
+      document.querySelectorAll('[data-close-backup]').forEach(button => button.addEventListener('click', closeBackupModal));
+      backupModal.addEventListener('click', event => { if (event.target === backupModal) closeBackupModal(); });
+      syncButton.addEventListener('click', openSyncModal);
+      syncCode.addEventListener('input', saveSyncDraft);
+      syncPassword.addEventListener('input', saveSyncDraft);
+      document.querySelectorAll('[data-close-sync]').forEach(button => button.addEventListener('click', closeSyncModal));
+      syncModal.addEventListener('click', event => { if (event.target === syncModal) closeSyncModal(); });
+      createCloudButton.addEventListener('click', async () => {
+        const code = normalizeSyncCode(syncCode.value);
+        const password = syncPassword.value;
+        if (!validSyncCode(code)) { showNotice('同步码需为 4–40 位，只能使用字母、数字、短横线或下划线。'); syncCode.focus(); return; }
+        if (password.length < 8) { showNotice('同步密码至少需要 8 位。'); syncPassword.focus(); return; }
+        const countMessage = `将用当前本机的 ${state.books.length} 本已安排绘本和 ${state.queue.length} 本待学习绘本创建云端记录。确定继续吗？`;
+        if (!confirm(countMessage)) return;
+        syncBusy = true;
+        renderSyncStatus('saving', '正在加密并创建云端记录…');
+        try {
+          await createCloudRecord(code, password);
+          renderSyncStatus('synced');
+          closeSyncModal();
+          showNotice('云端同步已开启。本机当前记录已安全上传。');
+        } catch (error) { renderSyncStatus('error', error.message); showNotice(`无法开启同步：${error.message}`); }
+        finally { syncBusy = false; renderSyncStatus(); }
+      });
+      joinCloudButton.addEventListener('click', async () => {
+        const code = normalizeSyncCode(syncCode.value);
+        const password = syncPassword.value;
+        if (!validSyncCode(code)) { showNotice('请填写正确的同步码。'); syncCode.focus(); return; }
+        if (password.length < 8) { showNotice('请填写同步密码。'); syncPassword.focus(); return; }
+        if ((state.books.length || state.queue.length !== DEFAULT_QUEUE.length) && !confirm('下载云端记录会替换本机当前记录。建议先导出备份；确定继续吗？')) return;
+        syncBusy = true;
+        renderSyncStatus('saving', '正在下载并解密云端记录…');
+        try {
+          await joinCloudRecord(code, password);
+          renderSyncStatus('synced');
+          closeSyncModal();
+          showNotice('云端记录已下载，这台设备以后会自动同步。');
+        } catch (error) { renderSyncStatus('error', error.message); showNotice(`无法连接：${error.message}`); }
+        finally { syncBusy = false; renderSyncStatus(); }
+      });
+      syncNowButton.addEventListener('click', () => uploadCloudState());
+      disconnectSyncButton.addEventListener('click', () => {
+        if (!confirm('只会断开这台设备，不会删除云端记录或本机学习记录。确定断开吗？')) return;
+        saveSyncSettings(null);
+        syncCode.value = '';
+        syncPassword.value = '';
+        showNotice('这台设备已断开云端同步，本机记录仍然保留。');
+      });
+      restoreTextButton.addEventListener('click', () => {
+        const value = restoreText.value.trim();
+        if (!value) {
+          showNotice('请先把手机复制的完整记录粘贴到文本框中。');
+          restoreText.focus();
+          return;
+        }
+        try {
+          const payload = JSON.parse(value);
+          const recovered = extractBackupState(payload);
+          const message = `这份记录包含 ${recovered.books.length} 本已安排绘本和 ${recovered.queue.length} 本待学习绘本。恢复会替换当前浏览器中的记录，但不会影响原手机。确定继续吗？`;
+          if (confirm(message)) restoreBackup(payload);
+        } catch (error) {
+          showNotice(`无法识别这段记录：${error.message || '请确认已完整复制，没有遗漏。'}`);
+        }
+      });
+      if (location.protocol === 'file:') {
+        migrationHint.hidden = false;
+        migrateButton.addEventListener('click', () => {
+          const encoded = encodeBackupForUrl(createBackup());
+          if (encoded.length > 50000) {
+            showNotice('记录较多，请先点击 ⇩ 导出完整备份，再到外链点击 ⇧ 恢复。');
+            return;
+          }
+          location.href = `${ONLINE_APP_URL}${RESTORE_HASH_PREFIX}${encoded}`;
+        });
+      }
+      document.querySelector('#todayLabel').textContent = `今晚 · ${formatDate(localISO())}`;
+      rebalanceAll();
+      saveState();
+      render();
+      renderSyncStatus();
+      initializeCloudSync();
+      window.setInterval(() => { if (syncSettings && document.visibilityState === 'visible') downloadCloudState({ silent: true }); }, 45000);
+      document.addEventListener('visibilitychange', () => { if (syncSettings && document.visibilityState === 'visible') downloadCloudState({ silent: true }); });
+      if (restoredNotice) {
+        sessionStorage.removeItem(RESTORE_NOTICE_KEY);
+        showNotice('记录已恢复到当前外链，之后会继续保存在这里。');
+      }
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f1e6" />
+  <title>古力小超人1</title>
+</head>
+<body>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const titles = ['hello', 'Wake Up', 'Scrub,Scrub,Scrub', 'Hide and Seek', 'Pat, Pat, Pat', 'Ready Go', 'The Birthday Party', 'Yum Yum', 'Go away, shadow', 'Follow me', 'The rainy day', 'Who are you'];
+    const storageKey = 'reading-counts-guli-1-review-v1';
+    try {
+      const state = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      const books = Array.isArray(state.books) ? state.books : [];
+      const queue = Array.isArray(state.queue) ? state.queue : [];
+      const existing = new Set([...books, ...queue].map(item => item && item.title).filter(Boolean));
+      const deleted = new Set(Array.isArray(state.deletedTitles) ? state.deletedTitles : []);
+      const additions = titles.filter(title => !existing.has(title) && !deleted.has(title)).map((title, index) => ({ id: `guli-1-review-${index}`, title }));
+      if (additions.length) localStorage.setItem(storageKey, JSON.stringify({ ...state, books, queue: [...queue, ...additions] }));
+    } catch {}
+  </script>
+  <script src="./series-full-review.js?v=20260907-queue-icons"></script>
+</body>
+</html>
